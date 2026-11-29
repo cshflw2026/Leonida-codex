@@ -1,0 +1,146 @@
+[
+  {
+    "id": "quiz-1",
+    "prompt": {
+      "hr": "Koji je kod za vanjsku tipkovnicu zapečaćenog bunkera predsjednika Joea Russoa u Grassriversu?",
+      "en": "What keypad code opens the outer chamber of President Joe Russo's bunker in Grassrivers?"
+    },
+    "options": [
+      { "hr": "085355 (OBSESS)", "en": "085355 (OBSESS)" },
+      { "hr": "198602 (VICE86)", "en": "198602 (VICE86)" },
+      { "hr": "409614 (KALAGA)", "en": "409614 (KALAGA)" },
+      { "hr": "000200 (PORTAL)", "en": "000200 (PORTAL)" }
+    ],
+    "correctIndex": 0,
+    "explanation": {
+      "hr": "Tipkovnica skrivena na stablu u Big Pineu prihvaća kod 085355 (OBSESS) i otvara oružarnicu s puškom Cold War 556.",
+      "en": "The tree-mounted keypad near Big Pine accepts 085355 (OBSESS), unlocking the Cold War 556 and tank access."
+    },
+    "spoilerLevel": 1,
+    "sourceRef": {
+      "name": "Beebom",
+      "url": "https://beebom.com/",
+      "retrievedAt": "2026-11-29"
+    }
+  },
+  {
+    "id": "quiz-2",
+    "prompt": {
+      "hr": "U koje doba dana se pojavljuje NLO zraka i susret s otmicom sjeveroistočno od Port Gellhorna?",
+      "en": "During what time window does the UFO abduction encounter near Port Gellhorn trigger?"
+    },
+    "options": [
+      { "hr": "Samo u podne (12:00–14:00)", "en": "Noon only (12:00–14:00)" },
+      { "hr": "U sumrak (18:00–20:00)", "en": "Dusk (18:00–20:00)" },
+      { "hr": "Samo noću nakon 02:00", "en": "Night only after 02:00 AM" },
+      { "hr": "Bilo kada za vrijeme kiše", "en": "Anytime during rain" }
+    ],
+    "correctIndex": 2,
+    "explanation": {
+      "hr": "Napušteni automobil uz cestu počinje bljeskati svjetlima nakon 02:00 ujutro i vodi u šumu.",
+      "en": "The roadside car flashes its headlights after 02:00 AM, leading into the woods for the abduction sequence."
+    },
+    "spoilerLevel": 2,
+    "sourceRef": {
+      "name": "JeanRopke GTAVIMap",
+      "url": "https://jeanropke.github.io/GTAVIMap/",
+      "retrievedAt": "2026-11-29"
+    }
+  },
+  {
+    "id": "quiz-3",
+    "prompt": {
+      "hr": "Koliko ukupno službenih kaskaderskih skokova postoji u državi Leonida prema kartografiji zajednice?",
+      "en": "How many official Stunt Jumps are mapped across the state of Leonida?"
+    },
+    "options": [
+      { "hr": "50", "en": "50" },
+      { "hr": "100", "en": "100" },
+      { "hr": "155", "en": "155" },
+      { "hr": "250", "en": "250" }
+    ],
+    "correctIndex": 2,
+    "explanation": {
+      "hr": "U GTA VI mapirano je točno 155 službenih kaskaderskih skokova diljem Vice Cityja, Keysova, Kalage i Port Gellhorna.",
+      "en": "There are 155 official Stunt Jumps mapped across Vice City, the Keys, Kalaga, and Port Gellhorn."
+    },
+    "spoilerLevel": 0,
+    "sourceRef": {
+      "name": "JeanRopke GTAVIMap",
+      "url": "https://jeanropke.github.io/GTAVIMap/",
+      "retrievedAt": "2026-11-29"
+    }
+  },
+  {
+    "id": "quiz-4",
+    "prompt": {
+      "hr": "Što zajednica povezuje s kipom konja iz 1982. u Manifest Canyonu?",
+      "en": "What phenomenon is linked to the 1982 Horse Statue in Manifest Canyon?"
+    },
+    "options": [
+      { "hr": "Besplatni helikopter na postolju", "en": "A free helicopter spawn on its plinth" },
+      { "hr": "Vibracije kontrolera i zvučni signali nalik Morseovoj abecedi", "en": "Controller vibrations and Morse-like audio pulses" },
+      { "hr": "Skriveni ulaz u metro stanicu Vice Cityja", "en": "A secret subway entrance to Vice City" },
+      { "hr": "Trenutno poništavanje razine potjere", "en": "Instant wanted level removal" }
+    ],
+    "correctIndex": 1,
+    "explanation": {
+      "hr": "Približavanje WAiNK spomeniku u Kelly Countyju pokreće zagonetne vibracije i zvučne impulse povezane s kamenim krugovima na Mount Kalagi.",
+      "en": "Approaching the WAiNK monument triggers haptic pulses and Morse-like beeps linked by sleuths to stone circles on Mount Kalaga."
+    },
+    "spoilerLevel": 1,
+    "sourceRef": {
+      "name": "Red Bull Gaming",
+      "url": "https://www.redbull.com/",
+      "retrievedAt": "2026-11-29"
+    }
+  },
+  {
+    "id": "quiz-5",
+    "prompt": {
+      "hr": "Što je važno zapamtiti prije aktiviranja šifri (Cheats) u GTA VI?",
+      "en": "What critical rule applies whenever cheats are activated in GTA VI?"
+    },
+    "options": [
+      { "hr": "Šifre traju zauvijek i u GTA Onlineu", "en": "Cheats carry over into GTA Online" },
+      { "hr": "Aktivne šifre onemogućuju spremanje igre i otključavanje trofeja", "en": "Active cheats disable saving and trophy unlocks for that session" },
+      { "hr": "Svaka šifra košta 10.000$ u igri", "en": "Each cheat costs $10,000 in-game" },
+      { "hr": "Šifre brišu sve pronađene tajne na karti", "en": "Cheats erase discovered map secrets" }
+    ],
+    "correctIndex": 1,
+    "explanation": {
+      "hr": "Kao i u prethodnim Rockstarovim igrama, aktiviranje šifri blokira spremanje napretka i osvajanje trofeja u toj sesiji.",
+      "en": "Like classic Rockstar titles, enabling cheats disables game saving and trophy unlocks for the active session."
+    },
+    "spoilerLevel": 0,
+    "sourceRef": {
+      "name": "IGN",
+      "url": "https://www.ign.com/wikis/gta-6/Cheats",
+      "retrievedAt": "2026-11-29"
+    }
+  },
+  {
+    "id": "quiz-6",
+    "prompt": {
+      "hr": "Koja je karakteristika komada meteorita u Nacionalnom parku Mount Kalaga?",
+      "en": "How is the Meteorite Chunk in Mount Kalaga National Park easiest to spot?"
+    },
+    "options": [
+      { "hr": "Pojavljuje se samo tijekom uragana", "en": "Only appears during hurricanes" },
+      { "hr": "Suptilno svijetli noću", "en": "Emits a faint glow at night" },
+      { "hr": "Vidi se isključivo iz podmornice", "en": "Only visible from a submarine" },
+      { "hr": "Mora se kupiti u zalagaonici", "en": "Must be purchased from a pawn shop" }
+    ],
+    "correctIndex": 1,
+    "explanation": {
+      "hr": "Komadi meteorita emitiraju suptilan sjaj u mraku, što ih čini znatno lakšima za pronalaženje noću.",
+      "en": "Meteorite fragments emit a subtle glow after dark, making night searches much easier."
+    },
+    "spoilerLevel": 0,
+    "sourceRef": {
+      "name": "MMOCulture",
+      "url": "https://mmoculture.com/",
+      "retrievedAt": "2026-11-29"
+    }
+  }
+]

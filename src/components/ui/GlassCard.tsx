@@ -7,10 +7,10 @@ interface GlassCardProps {
 
 export function GlassCard({children, className = ''}: GlassCardProps) {
   return (
-    <section
-      className={`rounded-2xl bg-[#140B24]/90 border border-white/10 p-4 sm:p-5 ${className}`}
+    <div
+      className={`rounded-2xl border border-white/10 bg-[#140B24]/90 backdrop-blur-md shadow-lg shadow-black/40 ${className}`}
     >
       {children}
-    </section>
+    </div>
   );
 }

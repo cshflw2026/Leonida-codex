@@ -1,0 +1,1911 @@
+[
+  {
+    "id": "cheat-invincibility",
+    "name": {
+      "hr": "Besmrtnost (5 minuta)",
+      "en": "Invincibility (5 Minutes)"
+    },
+    "effect": {
+      "hr": "Igrač je privremeno imun na svu štetu u trajanju od 5 minuta.",
+      "en": "Player takes zero damage for 5 minutes."
+    },
+    "category": "player",
+    "input": [
+      "RIGHT",
+      "CROSS",
+      "RIGHT",
+      "LEFT",
+      "RIGHT",
+      "R1",
+      "RIGHT",
+      "LEFT",
+      "CROSS",
+      "TRIANGLE"
+    ],
+    "unlock": {
+      "text": {
+        "hr": "Dostupno nakon završetka glavne priče",
+        "en": "Unlocked after completing the main story"
+      }
+    },
+    "storyLocked": true,
+    "disablesSaving": true,
+    "sources": [
+      {
+        "name": "GTABase",
+        "url": "https://www.gtabase.com/gta-6/cheats",
+        "retrievedAt": "2026-11-29"
+      }
+    ],
+    "confidence": "medium",
+    "conflicts": [
+      {
+        "field": "input",
+        "claimA": "Ends with TRIANGLE (classic 5-minute invulnerability pattern)",
+        "sourceA": "GTABase",
+        "claimB": "Some players report story-unlock toggle replaces D-pad entry in Pause > Cheats",
+        "sourceB": "Community Reports"
+      }
+    ]
+  },
+  {
+    "id": "cheat-max-health-armor",
+    "name": {
+      "hr": "Maksimalno zdravlje i pancirka",
+      "en": "Max Health & Armor"
+    },
+    "effect": {
+      "hr": "Trenutačno obnavlja zdravlje, izdržljivost i puni pancirku na 100%.",
+      "en": "Instantly restores health, stamina, and fills body armor to 100%."
+    },
+    "category": "player",
+    "input": [
+      "CIRCLE",
+      "L1",
+      "TRIANGLE",
+      "R2",
+      "CROSS",
+      "SQUARE",
+      "CIRCLE",
+      "RIGHT",
+      "SQUARE",
+      "L1",
+      "L1",
+      "L1"
+    ],
+    "unlock": {
+      "text": {
+        "hr": "Dostupno nakon završetka glavne priče",
+        "en": "Unlocked after completing the main story"
+      }
+    },
+    "storyLocked": true,
+    "disablesSaving": true,
+    "sources": [
+      {
+        "name": "IGN",
+        "url": "https://www.ign.com/wikis/gta-6/Cheats",
+        "retrievedAt": "2026-11-29"
+      }
+    ],
+    "confidence": "medium",
+    "conflicts": []
+  },
+  {
+    "id": "cheat-super-jump",
+    "name": {
+      "hr": "Super skok",
+      "en": "Super Jump"
+    },
+    "effect": {
+      "hr": "Omogućuje iznimno visoke skokove (drži tipku za maksimalnu visinu).",
+      "en": "Grants ultra-high leaps (hold jump for maximum height)."
+    },
+    "category": "player",
+    "input": [
+      "LEFT",
+      "LEFT",
+      "TRIANGLE",
+      "TRIANGLE",
+      "RIGHT",
+      "RIGHT",
+      "LEFT",
+      "RIGHT",
+      "SQUARE",
+      "R1",
+      "R2"
+    ],
+    "unlock": {
+      "text": {
+        "hr": "Završi 25 kaskaderskih skokova diljem Leonide",
+        "en": "Complete 25 Stunt Jumps across Leonida"
+      },
+      "counterId": "counter-stunt-jumps",
+      "threshold": 25
+    },
+    "storyLocked": true,
+    "disablesSaving": true,
+    "sources": [
+      {
+        "name": "GTABase",
+        "url": "https://www.gtabase.com/gta-6/cheats",
+        "retrievedAt": "2026-11-29"
+      }
+    ],
+    "confidence": "medium",
+    "conflicts": []
+  },
+  {
+    "id": "cheat-fast-run",
+    "name": {
+      "hr": "Brzi sprint",
+      "en": "Fast Run"
+    },
+    "effect": {
+      "hr": "Povećava brzinu trčanja oba protagonista za 45%.",
+      "en": "Increases sprint speed for both protagonists by 45%."
+    },
+    "category": "player",
+    "input": null,
+    "unlock": {
+      "text": {
+        "hr": "Odradi 10 treninga na plaži Ocean Beach ili u teretani",
+        "en": "Complete 10 Ocean Beach or gym workouts"
+      },
+      "counterId": "counter-workouts",
+      "threshold": 10
+    },
+    "storyLocked": true,
+    "disablesSaving": true,
+    "sources": [
+      {
+        "name": "Leonidaverse",
+        "url": "https://leonidaverse.com/cheats",
+        "retrievedAt": "2026-11-29"
+      }
+    ],
+    "confidence": "low",
+    "conflicts": []
+  },
+  {
+    "id": "cheat-fast-swim",
+    "name": {
+      "hr": "Brzo plivanje",
+      "en": "Fast Swim"
+    },
+    "effect": {
+      "hr": "Ubrzava plivanje i produljuje dah pod vodom u zaljevu Leonida.",
+      "en": "Boosts swimming speed and lung capacity across Leonida waters."
+    },
+    "category": "player",
+    "input": null,
+    "unlock": {
+      "text": {
+        "hr": "Pronađi 15 ružičastih flamingosa u Leonida Keys",
+        "en": "Spot 15 Pink Flamingos in the Leonida Keys"
+      },
+      "counterId": "counter-flamingos",
+      "threshold": 15
+    },
+    "storyLocked": true,
+    "disablesSaving": true,
+    "sources": [
+      {
+        "name": "HeistAtlas",
+        "url": "https://heistatlas.com/cheats",
+        "retrievedAt": "2026-11-29"
+      }
+    ],
+    "confidence": "unverified",
+    "conflicts": []
+  },
+  {
+    "id": "cheat-all-weapons",
+    "name": {
+      "hr": "Sva oružja i streljivo",
+      "en": "All Weapons & Ammo"
+    },
+    "effect": {
+      "hr": "Dodaje kompletan arsenal oružja s punim spremnicima.",
+      "en": "Grants full weapon loadout with maximum ammunition."
+    },
+    "category": "weapons_combat",
+    "input": [
+      "TRIANGLE",
+      "R2",
+      "LEFT",
+      "L1",
+      "CROSS",
+      "RIGHT",
+      "TRIANGLE",
+      "DOWN",
+      "SQUARE",
+      "L1",
+      "L1",
+      "L1"
+    ],
+    "unlock": {
+      "text": {
+        "hr": "Osvoji 10 zlatnih medalja na streljani",
+        "en": "Earn 10 Gold Medals at Shooting Ranges"
+      },
+      "counterId": "counter-shooting-gold",
+      "threshold": 10
+    },
+    "storyLocked": true,
+    "disablesSaving": true,
+    "sources": [
+      {
+        "name": "GTABase",
+        "url": "https://www.gtabase.com/gta-6/cheats",
+        "retrievedAt": "2026-11-29"
+      }
+    ],
+    "confidence": "medium",
+    "conflicts": []
+  },
+  {
+    "id": "cheat-explosive-ammo",
+    "name": {
+      "hr": "Eksplozivni meci (Bang Bang)",
+      "en": "Explosive Ammo (Bang Bang)"
+    },
+    "effect": {
+      "hr": "Svaki ispaljeni metak detonira pri udaru.",
+      "en": "All fired bullets detonate on impact."
+    },
+    "category": "weapons_combat",
+    "input": [
+      "RIGHT",
+      "SQUARE",
+      "CROSS",
+      "LEFT",
+      "R1",
+      "R2",
+      "LEFT",
+      "RIGHT",
+      "RIGHT",
+      "L1",
+      "L1",
+      "L1"
+    ],
+    "unlock": {
+      "text": {
+        "hr": "Završi 15 pljački zalagaonica (Smash & Grab)",
+        "en": "Complete 15 Pawn Shop Smash & Grabs"
+      },
+      "counterId": "counter-pawn-raids",
+      "threshold": 15
+    },
+    "storyLocked": true,
+    "disablesSaving": true,
+    "sources": [
+      {
+        "name": "IGN",
+        "url": "https://www.ign.com/wikis/gta-6/Cheats",
+        "retrievedAt": "2026-11-29"
+      }
+    ],
+    "confidence": "medium",
+    "conflicts": []
+  },
+  {
+    "id": "cheat-flaming-bullets",
+    "name": {
+      "hr": "Zapaljivo streljivo",
+      "en": "Flaming Bullets"
+    },
+    "effect": {
+      "hr": "Meci pale mete i vozila pri pogotku.",
+      "en": "Bullets ignite targets and vehicles on hit."
+    },
+    "category": "weapons_combat",
+    "input": null,
+    "unlock": {
+      "text": {
+        "hr": "Nepoznato — istražuje se uvjet u Ambrosiji",
+        "en": "Unknown — unlock condition in Ambrosia under verification"
+      }
+    },
+    "storyLocked": true,
+    "disablesSaving": true,
+    "sources": [
+      {
+        "name": "Community Tracker",
+        "url": "https://www.gtabase.com/gta-6/cheats",
+        "retrievedAt": "2026-11-29"
+      }
+    ],
+    "confidence": "unverified",
+    "conflicts": []
+  },
+  {
+    "id": "cheat-explosive-melee",
+    "name": {
+      "hr": "Eksplozivni udarci prsa o prsa",
+      "en": "Explosive Melee Attacks"
+    },
+    "effect": {
+      "hr": "Svi udarci rukama i palicama stvaraju udarni val.",
+      "en": "All melee hits trigger explosive shockwaves."
+    },
+    "category": "weapons_combat",
+    "input": null,
+    "unlock": {
+      "text": {
+        "hr": "Odradi 20 treninga snage i boksa",
+        "en": "Complete 20 strength and boxing workouts"
+      },
+      "counterId": "counter-workouts",
+      "threshold": 20
+    },
+    "storyLocked": true,
+    "disablesSaving": true,
+    "sources": [
+      {
+        "name": "Leonidaverse",
+        "url": "https://leonidaverse.com/cheats",
+        "retrievedAt": "2026-11-29"
+      }
+    ],
+    "confidence": "low",
+    "conflicts": []
+  },
+  {
+    "id": "cheat-spawn-airboat",
+    "name": {
+      "hr": "Stvori močvarni Airboat",
+      "en": "Spawn Grassrivers Airboat"
+    },
+    "effect": {
+      "hr": "Stvara brzi močvarni čamac s ventilatorom ispred igrača.",
+      "en": "Spawns a high-speed swamp airboat directly in front of the player."
+    },
+    "category": "vehicles",
+    "input": null,
+    "unlock": {
+      "text": {
+        "hr": "Prikupi 10 Skunk Ape / Grassrivers letaka viđenja",
+        "en": "Collect 10 Grassrivers Sighting Flyers"
+      },
+      "counterId": "counter-sighting-flyers",
+      "threshold": 10
+    },
+    "storyLocked": true,
+    "disablesSaving": true,
+    "sources": [
+      {
+        "name": "Red Bull Gaming",
+        "url": "https://www.redbull.com/",
+        "retrievedAt": "2026-11-29"
+      }
+    ],
+    "confidence": "low",
+    "conflicts": []
+  },
+  {
+    "id": "cheat-spawn-cheetah-classic",
+    "name": {
+      "hr": "Stvori Grotti Cheetah Classic",
+      "en": "Spawn Grotti Cheetah Classic"
+    },
+    "effect": {
+      "hr": "Stvara kultni Vice City sportski automobil ispred igrača.",
+      "en": "Spawns the iconic Vice City retro supercar in front of the player."
+    },
+    "category": "vehicles",
+    "input": [
+      "R1",
+      "CIRCLE",
+      "R2",
+      "RIGHT",
+      "L1",
+      "L2",
+      "CROSS",
+      "CROSS",
+      "SQUARE",
+      "R1"
+    ],
+    "unlock": {
+      "text": {
+        "hr": "Završi 50 kaskaderskih skokova",
+        "en": "Complete 50 Stunt Jumps"
+      },
+      "counterId": "counter-stunt-jumps",
+      "threshold": 50
+    },
+    "storyLocked": true,
+    "disablesSaving": true,
+    "sources": [
+      {
+        "name": "GTABase",
+        "url": "https://www.gtabase.com/gta-6/cheats",
+        "retrievedAt": "2026-11-29"
+      }
+    ],
+    "confidence": "medium",
+    "conflicts": [
+      {
+        "field": "unlock",
+        "claimA": "Requires 50 Stunt Jumps completed",
+        "sourceA": "GTABase",
+        "claimB": "Available immediately once Pause > Cheats menu unlocks post-story",
+        "sourceB": "IGN"
+      }
+    ]
+  },
+  {
+    "id": "cheat-spawn-helicopter",
+    "name": {
+      "hr": "Stvori borbeni helikopter Buzzard",
+      "en": "Spawn Buzzard Attack Chopper"
+    },
+    "effect": {
+      "hr": "Stvara lagani naoružani helikopter na najbližoj čistini.",
+      "en": "Spawns a compact armed helicopter at the nearest clearing."
+    },
+    "category": "vehicles",
+    "input": [
+      "CIRCLE",
+      "CIRCLE",
+      "L1",
+      "CIRCLE",
+      "CIRCLE",
+      "CIRCLE",
+      "L1",
+      "L2",
+      "R1",
+      "TRIANGLE",
+      "CIRCLE",
+      "TRIANGLE"
+    ],
+    "unlock": {
+      "text": {
+        "hr": "Dostupno nakon završetka glavne priče",
+        "en": "Unlocked after completing the main story"
+      }
+    },
+    "storyLocked": true,
+    "disablesSaving": true,
+    "sources": [
+      {
+        "name": "IGN",
+        "url": "https://www.ign.com/wikis/gta-6/Cheats",
+        "retrievedAt": "2026-11-29"
+      }
+    ],
+    "confidence": "medium",
+    "conflicts": []
+  },
+  {
+    "id": "cheat-slidey-cars",
+    "name": {
+      "hr": "Klizava vozila (Drift mod)",
+      "en": "Slidey Cars (Drift Physics)"
+    },
+    "effect": {
+      "hr": "Smanjuje trenje guma za ekstremno driftanje po Ocean Driveu.",
+      "en": "Reduces tire grip for exaggerated drifting across Vice Beach."
+    },
+    "category": "vehicles",
+    "input": [
+      "TRIANGLE",
+      "R1",
+      "R1",
+      "LEFT",
+      "R1",
+      "L1",
+      "R2",
+      "L1"
+    ],
+    "unlock": {
+      "text": {
+        "hr": "Završi 10 kaskaderskih skokova",
+        "en": "Complete 10 Stunt Jumps"
+      },
+      "counterId": "counter-stunt-jumps",
+      "threshold": 10
+    },
+    "storyLocked": true,
+    "disablesSaving": true,
+    "sources": [
+      {
+        "name": "GTABase",
+        "url": "https://www.gtabase.com/gta-6/cheats",
+        "retrievedAt": "2026-11-29"
+      }
+    ],
+    "confidence": "medium",
+    "conflicts": []
+  },
+  {
+    "id": "cheat-change-weather",
+    "name": {
+      "hr": "Promjena vremena (Uragan / Sunce / Magla)",
+      "en": "Cycle Weather (Hurricane / Sun / Fog)"
+    },
+    "effect": {
+      "hr": "Mijenja vremenske uvjete u Leonidi uključujući tropske oluje.",
+      "en": "Cycles through Leonida weather states including tropical storms."
+    },
+    "category": "world_weather",
+    "input": [
+      "R2",
+      "CROSS",
+      "L1",
+      "L1",
+      "L2",
+      "L2",
+      "L2",
+      "SQUARE"
+    ],
+    "unlock": {
+      "text": {
+        "hr": "Skeniraj 8 trafostanica diljem Leonide",
+        "en": "Inspect 8 Power Substations across Leonida"
+      },
+      "counterId": "counter-substations",
+      "threshold": 8
+    },
+    "storyLocked": true,
+    "disablesSaving": true,
+    "sources": [
+      {
+        "name": "GTABase",
+        "url": "https://www.gtabase.com/gta-6/cheats",
+        "retrievedAt": "2026-11-29"
+      }
+    ],
+    "confidence": "medium",
+    "conflicts": []
+  },
+  {
+    "id": "cheat-moon-gravity",
+    "name": {
+      "hr": "Mjesečeva gravitacija",
+      "en": "Moon Gravity"
+    },
+    "effect": {
+      "hr": "Smanjuje gravitaciju za vozila i skokove.",
+      "en": "Lowers gravity for vehicles and jumps."
+    },
+    "category": "world_weather",
+    "input": [
+      "LEFT",
+      "LEFT",
+      "L1",
+      "R1",
+      "L1",
+      "RIGHT",
+      "LEFT",
+      "L1",
+      "LEFT"
+    ],
+    "unlock": {
+      "text": {
+        "hr": "Pronađi 6 WAiNK znakova i spomenika",
+        "en": "Find 6 WAiNK Signs & Monuments"
+      },
+      "counterId": "counter-waink-signs",
+      "threshold": 6
+    },
+    "storyLocked": true,
+    "disablesSaving": true,
+    "sources": [
+      {
+        "name": "HeistAtlas",
+        "url": "https://heistatlas.com/cheats",
+        "retrievedAt": "2026-11-29"
+      }
+    ],
+    "confidence": "low",
+    "conflicts": []
+  },
+  {
+    "id": "cheat-lower-wanted",
+    "name": {
+      "hr": "Smanji potjeru policije (-1 zvjezdica)",
+      "en": "Lower Wanted Level (-1 Star)"
+    },
+    "effect": {
+      "hr": "Trenutačno spušta razinu potjere policije za jednu zvjezdicu.",
+      "en": "Drops your active police wanted level by one star."
+    },
+    "category": "wanted_money",
+    "input": [
+      "R1",
+      "R1",
+      "CIRCLE",
+      "R2",
+      "RIGHT",
+      "LEFT",
+      "RIGHT",
+      "LEFT",
+      "RIGHT",
+      "LEFT"
+    ],
+    "unlock": {
+      "text": {
+        "hr": "Dostupno nakon završetka glavne priče",
+        "en": "Unlocked after completing the main story"
+      }
+    },
+    "storyLocked": true,
+    "disablesSaving": true,
+    "sources": [
+      {
+        "name": "IGN",
+        "url": "https://www.ign.com/wikis/gta-6/Cheats",
+        "retrievedAt": "2026-11-29"
+      }
+    ],
+    "confidence": "high",
+    "conflicts": []
+  },
+  {
+    "id": "cheat-raise-wanted",
+    "name": {
+      "hr": "Povećaj potjeru policije (+1 zvjezdica)",
+      "en": "Raise Wanted Level (+1 Star)"
+    },
+    "effect": {
+      "hr": "Dodaje jednu zvjezdicu potjere za brze testove bijega.",
+      "en": "Adds one star to your active wanted level."
+    },
+    "category": "wanted_money",
+    "input": [
+      "R1",
+      "R1",
+      "CIRCLE",
+      "R2",
+      "LEFT",
+      "RIGHT",
+      "LEFT",
+      "RIGHT",
+      "LEFT",
+      "RIGHT"
+    ],
+    "unlock": {
+      "text": {
+        "hr": "Dostupno nakon završetka glavne priče",
+        "en": "Unlocked after completing the main story"
+      }
+    },
+    "storyLocked": true,
+    "disablesSaving": true,
+    "sources": [
+      {
+        "name": "IGN",
+        "url": "https://www.ign.com/wikis/gta-6/Cheats",
+        "retrievedAt": "2026-11-29"
+      }
+    ],
+    "confidence": "high",
+    "conflicts": []
+  },
+  {
+    "id": "cheat-money-drop",
+    "name": {
+      "hr": "Šifra za gotovinu (Nepotvrđeno)",
+      "en": "Infinite Cash Cheat (Unverified)"
+    },
+    "effect": {
+      "hr": "Dodatna gotovina — zasad nijedan izvor nije potvrdio valjanu šifru za novac u GTA VI.",
+      "en": "Bonus cash — no credible source has confirmed a working money cheat in GTA VI yet."
+    },
+    "category": "wanted_money",
+    "input": null,
+    "unlock": {
+      "text": null
+    },
+    "storyLocked": true,
+    "disablesSaving": true,
+    "sources": [
+      {
+        "name": "GTABase",
+        "url": "https://www.gtabase.com/gta-6/cheats",
+        "retrievedAt": "2026-11-29"
+      }
+    ],
+    "confidence": "unverified",
+    "conflicts": []
+  },
+  {
+    "id": "cheat-slow-motion-aim",
+    "name": {
+      "hr": "Usporeno ciljanje (Dead Eye stil)",
+      "en": "Slow-Motion Aiming"
+    },
+    "effect": {
+      "hr": "Usporava vrijeme tijekom ciljanja oružjem (3 razine).",
+      "en": "Slows down time while aiming weapons (3 intensity tiers)."
+    },
+    "category": "weapons_combat",
+    "input": [
+      "SQUARE",
+      "L2",
+      "R1",
+      "TRIANGLE",
+      "LEFT",
+      "SQUARE",
+      "L2",
+      "RIGHT",
+      "CROSS"
+    ],
+    "unlock": {
+      "text": {
+        "hr": "Osvoji 5 zlatnih medalja na streljani",
+        "en": "Earn 5 Gold Medals at Shooting Ranges"
+      },
+      "counterId": "counter-shooting-gold",
+      "threshold": 5
+    },
+    "storyLocked": true,
+    "disablesSaving": true,
+    "sources": [
+      {
+        "name": "GTABase",
+        "url": "https://www.gtabase.com/gta-6/cheats",
+        "retrievedAt": "2026-11-29"
+      }
+    ],
+    "confidence": "medium",
+    "conflicts": []
+  },
+  {
+    "id": "cheat-skyfall",
+    "name": {
+      "hr": "Slobodni pad s neba (Skyfall)",
+      "en": "Skyfall"
+    },
+    "effect": {
+      "hr": "Teleportira igrača visoko iznad Vice Cityja u slobodni pad bez padobrana.",
+      "en": "Spawns the player high above Vice City in freefall without a parachute."
+    },
+    "category": "player",
+    "input": [
+      "L1",
+      "L2",
+      "R1",
+      "R2",
+      "LEFT",
+      "RIGHT",
+      "LEFT",
+      "RIGHT",
+      "L1",
+      "L2",
+      "R1",
+      "R2",
+      "LEFT",
+      "RIGHT",
+      "LEFT",
+      "RIGHT"
+    ],
+    "unlock": {
+      "text": {
+        "hr": "Prikupi 20 kolekcionarskih predmeta u Vice-Dale okrugu",
+        "en": "Collect 20 collectibles in Vice-Dale County"
+      },
+      "counterId": "counter-collectibles",
+      "threshold": 20
+    },
+    "storyLocked": true,
+    "disablesSaving": true,
+    "sources": [
+      {
+        "name": "IGN",
+        "url": "https://www.ign.com/wikis/gta-6/Cheats",
+        "retrievedAt": "2026-11-29"
+      }
+    ],
+    "confidence": "medium",
+    "conflicts": []
+  },
+  {
+    "id": "cheat-infinite-stamina",
+    "name": {
+      "hr": "Beskonačna izdržljivost",
+      "en": "Infinite Stamina"
+    },
+    "effect": {
+      "hr": "Puni izdržljivost bez umaranja pri sprintu i plivanju.",
+      "en": "Prevents stamina drain while sprinting, swimming, and cycling."
+    },
+    "category": "player",
+    "input": null,
+    "unlock": {
+      "text": null
+    },
+    "storyLocked": true,
+    "disablesSaving": true,
+    "sources": [
+      {
+        "name": "GTABase",
+        "url": "https://www.gtabase.com/gta-6/cheats",
+        "retrievedAt": "2026-11-29"
+      }
+    ],
+    "confidence": "unverified",
+    "conflicts": []
+  },
+  {
+    "id": "cheat-drunk-mode",
+    "name": {
+      "hr": "Pijani mod",
+      "en": "Drunk Mode"
+    },
+    "effect": {
+      "hr": "Igrač gubi ravnotežu i zamućuje se slika.",
+      "en": "Applies heavy intoxication ragdoll physics and camera sway."
+    },
+    "category": "player",
+    "input": null,
+    "unlock": {
+      "text": null
+    },
+    "storyLocked": true,
+    "disablesSaving": true,
+    "sources": [
+      {
+        "name": "GTABase",
+        "url": "https://www.gtabase.com/gta-6/cheats",
+        "retrievedAt": "2026-11-29"
+      }
+    ],
+    "confidence": "unverified",
+    "conflicts": []
+  },
+  {
+    "id": "cheat-super-punch",
+    "name": {
+      "hr": "Super udarac",
+      "en": "Super Punch"
+    },
+    "effect": {
+      "hr": "Obični udarci odbacuju mete na veliku udaljenost.",
+      "en": "Unarmed strikes launch targets across the street."
+    },
+    "category": "weapons_combat",
+    "input": null,
+    "unlock": {
+      "text": null
+    },
+    "storyLocked": true,
+    "disablesSaving": true,
+    "sources": [
+      {
+        "name": "GTABase",
+        "url": "https://www.gtabase.com/gta-6/cheats",
+        "retrievedAt": "2026-11-29"
+      }
+    ],
+    "confidence": "unverified",
+    "conflicts": []
+  },
+  {
+    "id": "cheat-unlimited-ammo",
+    "name": {
+      "hr": "Beskonačno streljivo",
+      "en": "Unlimited Ammo"
+    },
+    "effect": {
+      "hr": "Eliminira trošenje metaka i potrebu za punjenjem.",
+      "en": "Removes ammo consumption and reloading."
+    },
+    "category": "weapons_combat",
+    "input": null,
+    "unlock": {
+      "text": null
+    },
+    "storyLocked": true,
+    "disablesSaving": true,
+    "sources": [
+      {
+        "name": "GTABase",
+        "url": "https://www.gtabase.com/gta-6/cheats",
+        "retrievedAt": "2026-11-29"
+      }
+    ],
+    "confidence": "unverified",
+    "conflicts": []
+  },
+  {
+    "id": "cheat-no-reload",
+    "name": {
+      "hr": "Bez punjenja oružja",
+      "en": "No Reload"
+    },
+    "effect": {
+      "hr": "Spremnik ostaje pun tijekom neprekidne paljbe.",
+      "en": "Fires continuously without magazine reload animations."
+    },
+    "category": "weapons_combat",
+    "input": null,
+    "unlock": {
+      "text": null
+    },
+    "storyLocked": true,
+    "disablesSaving": true,
+    "sources": [
+      {
+        "name": "GTABase",
+        "url": "https://www.gtabase.com/gta-6/cheats",
+        "retrievedAt": "2026-11-29"
+      }
+    ],
+    "confidence": "unverified",
+    "conflicts": []
+  },
+  {
+    "id": "cheat-electric-ammo",
+    "name": {
+      "hr": "Električni meci",
+      "en": "Shock Ammo"
+    },
+    "effect": {
+      "hr": "Meci privremeno omamljuju neprijatelje i gase vozila.",
+      "en": "Rounds stun enemies and temporarily short-circuit vehicles."
+    },
+    "category": "weapons_combat",
+    "input": null,
+    "unlock": {
+      "text": null
+    },
+    "storyLocked": true,
+    "disablesSaving": true,
+    "sources": [
+      {
+        "name": "GTABase",
+        "url": "https://www.gtabase.com/gta-6/cheats",
+        "retrievedAt": "2026-11-29"
+      }
+    ],
+    "confidence": "unverified",
+    "conflicts": []
+  },
+  {
+    "id": "cheat-parachute",
+    "name": {
+      "hr": "Dodaj padobran",
+      "en": "Give Parachute"
+    },
+    "effect": {
+      "hr": "Odmah oprema igrača rezervnim padobranom.",
+      "en": "Equips a reserve parachute immediately."
+    },
+    "category": "player",
+    "input": null,
+    "unlock": {
+      "text": null
+    },
+    "storyLocked": true,
+    "disablesSaving": true,
+    "sources": [
+      {
+        "name": "GTABase",
+        "url": "https://www.gtabase.com/gta-6/cheats",
+        "retrievedAt": "2026-11-29"
+      }
+    ],
+    "confidence": "unverified",
+    "conflicts": []
+  },
+  {
+    "id": "cheat-dive-gear",
+    "name": {
+      "hr": "Oprema za ronjenje",
+      "en": "Equip Scuba Gear"
+    },
+    "effect": {
+      "hr": "Dodaje ronilačko odijelo i beskonačan kisik.",
+      "en": "Equips scuba tank with unlimited underwater oxygen."
+    },
+    "category": "player",
+    "input": null,
+    "unlock": {
+      "text": null
+    },
+    "storyLocked": true,
+    "disablesSaving": true,
+    "sources": [
+      {
+        "name": "GTABase",
+        "url": "https://www.gtabase.com/gta-6/cheats",
+        "retrievedAt": "2026-11-29"
+      }
+    ],
+    "confidence": "unverified",
+    "conflicts": []
+  },
+  {
+    "id": "cheat-low-health-regen",
+    "name": {
+      "hr": "Trenutno izlječenje u zaklonu",
+      "en": "Instant Cover Regen"
+    },
+    "effect": {
+      "hr": "Zdravlje se vraća do 100% u zaklonu.",
+      "en": "Regenerates health to 100% while in cover."
+    },
+    "category": "player",
+    "input": null,
+    "unlock": {
+      "text": null
+    },
+    "storyLocked": true,
+    "disablesSaving": true,
+    "sources": [
+      {
+        "name": "GTABase",
+        "url": "https://www.gtabase.com/gta-6/cheats",
+        "retrievedAt": "2026-11-29"
+      }
+    ],
+    "confidence": "unverified",
+    "conflicts": []
+  },
+  {
+    "id": "cheat-stealth-mode",
+    "name": {
+      "hr": "Neprimjetni hod",
+      "en": "Silent Footsteps"
+    },
+    "effect": {
+      "hr": "Utišava korake i smanjuje pažnju policije.",
+      "en": "Silences footsteps and reduces detection radius."
+    },
+    "category": "player",
+    "input": null,
+    "unlock": {
+      "text": null
+    },
+    "storyLocked": true,
+    "disablesSaving": true,
+    "sources": [
+      {
+        "name": "GTABase",
+        "url": "https://www.gtabase.com/gta-6/cheats",
+        "retrievedAt": "2026-11-29"
+      }
+    ],
+    "confidence": "unverified",
+    "conflicts": []
+  },
+  {
+    "id": "cheat-vehicle-godmode",
+    "name": {
+      "hr": "Neuništivo vozilo",
+      "en": "Invincible Vehicle"
+    },
+    "effect": {
+      "hr": "Vozilo kojim upravljaš ne prima štetu od sudara ni metaka.",
+      "en": "Current vehicle becomes immune to crash and gunfire damage."
+    },
+    "category": "vehicles",
+    "input": null,
+    "unlock": {
+      "text": null
+    },
+    "storyLocked": true,
+    "disablesSaving": true,
+    "sources": [
+      {
+        "name": "GTABase",
+        "url": "https://www.gtabase.com/gta-6/cheats",
+        "retrievedAt": "2026-11-29"
+      }
+    ],
+    "confidence": "unverified",
+    "conflicts": []
+  },
+  {
+    "id": "cheat-spawn-bmx",
+    "name": {
+      "hr": "Stvori BMX bicikl",
+      "en": "Spawn BMX"
+    },
+    "effect": {
+      "hr": "Stvara lagani BMX bicikl za trikove.",
+      "en": "Spawns a stunt BMX bicycle nearby."
+    },
+    "category": "vehicles",
+    "input": null,
+    "unlock": {
+      "text": null
+    },
+    "storyLocked": true,
+    "disablesSaving": true,
+    "sources": [
+      {
+        "name": "GTABase",
+        "url": "https://www.gtabase.com/gta-6/cheats",
+        "retrievedAt": "2026-11-29"
+      }
+    ],
+    "confidence": "unverified",
+    "conflicts": []
+  },
+  {
+    "id": "cheat-spawn-sanchez",
+    "name": {
+      "hr": "Stvori Sanchez motocross",
+      "en": "Spawn Sanchez Dirt Bike"
+    },
+    "effect": {
+      "hr": "Stvara terenski motocikl za Mount Kalagu.",
+      "en": "Spawns an off-road dirt bike ideal for Mount Kalaga trails."
+    },
+    "category": "vehicles",
+    "input": null,
+    "unlock": {
+      "text": null
+    },
+    "storyLocked": true,
+    "disablesSaving": true,
+    "sources": [
+      {
+        "name": "GTABase",
+        "url": "https://www.gtabase.com/gta-6/cheats",
+        "retrievedAt": "2026-11-29"
+      }
+    ],
+    "confidence": "unverified",
+    "conflicts": []
+  },
+  {
+    "id": "cheat-spawn-comet",
+    "name": {
+      "hr": "Stvori Pfister Comet",
+      "en": "Spawn Pfister Comet"
+    },
+    "effect": {
+      "hr": "Stvara moderni sportski kupe.",
+      "en": "Spawns a Pfister Comet sports coupe."
+    },
+    "category": "vehicles",
+    "input": null,
+    "unlock": {
+      "text": null
+    },
+    "storyLocked": true,
+    "disablesSaving": true,
+    "sources": [
+      {
+        "name": "GTABase",
+        "url": "https://www.gtabase.com/gta-6/cheats",
+        "retrievedAt": "2026-11-29"
+      }
+    ],
+    "confidence": "unverified",
+    "conflicts": []
+  },
+  {
+    "id": "cheat-spawn-banshee",
+    "name": {
+      "hr": "Stvori Bravado Banshee GTS",
+      "en": "Spawn Bravado Banshee GTS"
+    },
+    "effect": {
+      "hr": "Stvara brzi roadster.",
+      "en": "Spawns a high-speed Banshee roadster."
+    },
+    "category": "vehicles",
+    "input": null,
+    "unlock": {
+      "text": null
+    },
+    "storyLocked": true,
+    "disablesSaving": true,
+    "sources": [
+      {
+        "name": "GTABase",
+        "url": "https://www.gtabase.com/gta-6/cheats",
+        "retrievedAt": "2026-11-29"
+      }
+    ],
+    "confidence": "unverified",
+    "conflicts": []
+  },
+  {
+    "id": "cheat-spawn-trashmaster",
+    "name": {
+      "hr": "Stvori Trashmaster",
+      "en": "Spawn Trashmaster"
+    },
+    "effect": {
+      "hr": "Stvara teški kamion za smeće.",
+      "en": "Spawns a heavy Trashmaster garbage truck."
+    },
+    "category": "vehicles",
+    "input": null,
+    "unlock": {
+      "text": null
+    },
+    "storyLocked": true,
+    "disablesSaving": true,
+    "sources": [
+      {
+        "name": "GTABase",
+        "url": "https://www.gtabase.com/gta-6/cheats",
+        "retrievedAt": "2026-11-29"
+      }
+    ],
+    "confidence": "unverified",
+    "conflicts": []
+  },
+  {
+    "id": "cheat-spawn-caddy",
+    "name": {
+      "hr": "Stvori Golf Caddy",
+      "en": "Spawn Golf Cart (Caddy)"
+    },
+    "effect": {
+      "hr": "Stvara električni golf autić.",
+      "en": "Spawns a Leaf Links golf caddy."
+    },
+    "category": "vehicles",
+    "input": null,
+    "unlock": {
+      "text": null
+    },
+    "storyLocked": true,
+    "disablesSaving": true,
+    "sources": [
+      {
+        "name": "GTABase",
+        "url": "https://www.gtabase.com/gta-6/cheats",
+        "retrievedAt": "2026-11-29"
+      }
+    ],
+    "confidence": "unverified",
+    "conflicts": []
+  },
+  {
+    "id": "cheat-spawn-duster",
+    "name": {
+      "hr": "Stvori dvokrilac Duster",
+      "en": "Spawn Duster Cropduster"
+    },
+    "effect": {
+      "hr": "Stvara mali propelerac.",
+      "en": "Spawns a vintage biplane cropduster."
+    },
+    "category": "vehicles",
+    "input": null,
+    "unlock": {
+      "text": null
+    },
+    "storyLocked": true,
+    "disablesSaving": true,
+    "sources": [
+      {
+        "name": "GTABase",
+        "url": "https://www.gtabase.com/gta-6/cheats",
+        "retrievedAt": "2026-11-29"
+      }
+    ],
+    "confidence": "unverified",
+    "conflicts": []
+  },
+  {
+    "id": "cheat-spawn-stuntplane",
+    "name": {
+      "hr": "Stvori akrobatski avion",
+      "en": "Spawn Mallard Stunt Plane"
+    },
+    "effect": {
+      "hr": "Stvara okretni akrobatski zrakoplov.",
+      "en": "Spawns a Mallard aerobatic stunt plane."
+    },
+    "category": "vehicles",
+    "input": null,
+    "unlock": {
+      "text": null
+    },
+    "storyLocked": true,
+    "disablesSaving": true,
+    "sources": [
+      {
+        "name": "GTABase",
+        "url": "https://www.gtabase.com/gta-6/cheats",
+        "retrievedAt": "2026-11-29"
+      }
+    ],
+    "confidence": "unverified",
+    "conflicts": []
+  },
+  {
+    "id": "cheat-spawn-seashark",
+    "name": {
+      "hr": "Stvori Jet Ski Seashark",
+      "en": "Spawn Seashark Jet Ski"
+    },
+    "effect": {
+      "hr": "Stvara brzi vodeni skuter.",
+      "en": "Spawns a Speedophile Seashark personal watercraft."
+    },
+    "category": "vehicles",
+    "input": null,
+    "unlock": {
+      "text": null
+    },
+    "storyLocked": true,
+    "disablesSaving": true,
+    "sources": [
+      {
+        "name": "GTABase",
+        "url": "https://www.gtabase.com/gta-6/cheats",
+        "retrievedAt": "2026-11-29"
+      }
+    ],
+    "confidence": "unverified",
+    "conflicts": []
+  },
+  {
+    "id": "cheat-spawn-dinghy",
+    "name": {
+      "hr": "Stvori gumenjak Dinghy",
+      "en": "Spawn Dinghy Boat"
+    },
+    "effect": {
+      "hr": "Stvara taktički gumenjak za rijeke i močvare.",
+      "en": "Spawns a tactical inflatable boat."
+    },
+    "category": "vehicles",
+    "input": null,
+    "unlock": {
+      "text": null
+    },
+    "storyLocked": true,
+    "disablesSaving": true,
+    "sources": [
+      {
+        "name": "GTABase",
+        "url": "https://www.gtabase.com/gta-6/cheats",
+        "retrievedAt": "2026-11-29"
+      }
+    ],
+    "confidence": "unverified",
+    "conflicts": []
+  },
+  {
+    "id": "cheat-spawn-submersible",
+    "name": {
+      "hr": "Stvori mini-podmornicu",
+      "en": "Spawn Kraken Submersible"
+    },
+    "effect": {
+      "hr": "Stvara istraživačku podmornicu u dubokim vodama.",
+      "en": "Spawns a deep-sea submersible when near water."
+    },
+    "category": "vehicles",
+    "input": null,
+    "unlock": {
+      "text": null
+    },
+    "storyLocked": true,
+    "disablesSaving": true,
+    "sources": [
+      {
+        "name": "GTABase",
+        "url": "https://www.gtabase.com/gta-6/cheats",
+        "retrievedAt": "2026-11-29"
+      }
+    ],
+    "confidence": "unverified",
+    "conflicts": []
+  },
+  {
+    "id": "cheat-spawn-monster-truck",
+    "name": {
+      "hr": "Stvori Monster Truck",
+      "en": "Spawn Monster Truck"
+    },
+    "effect": {
+      "hr": "Stvara golemi terenac za gaženje vozila.",
+      "en": "Spawns a lifted monster truck."
+    },
+    "category": "vehicles",
+    "input": null,
+    "unlock": {
+      "text": null
+    },
+    "storyLocked": true,
+    "disablesSaving": true,
+    "sources": [
+      {
+        "name": "GTABase",
+        "url": "https://www.gtabase.com/gta-6/cheats",
+        "retrievedAt": "2026-11-29"
+      }
+    ],
+    "confidence": "unverified",
+    "conflicts": []
+  },
+  {
+    "id": "cheat-spawn-rhino",
+    "name": {
+      "hr": "Stvori tenk",
+      "en": "Spawn Tank (Unverified)"
+    },
+    "effect": {
+      "hr": "Stvara oklopni tenk ispred igrača.",
+      "en": "Spawns an armored main battle tank."
+    },
+    "category": "vehicles",
+    "input": null,
+    "unlock": {
+      "text": null
+    },
+    "storyLocked": true,
+    "disablesSaving": true,
+    "sources": [
+      {
+        "name": "GTABase",
+        "url": "https://www.gtabase.com/gta-6/cheats",
+        "retrievedAt": "2026-11-29"
+      }
+    ],
+    "confidence": "unverified",
+    "conflicts": []
+  },
+  {
+    "id": "cheat-turbo-cars",
+    "name": {
+      "hr": "Turbo ubrzanje vozila",
+      "en": "Hyper-Speed Vehicles"
+    },
+    "effect": {
+      "hr": "Povećava maksimalnu brzinu svih vozila za 40%.",
+      "en": "Increases top speed and acceleration for all driven vehicles."
+    },
+    "category": "vehicles",
+    "input": null,
+    "unlock": {
+      "text": null
+    },
+    "storyLocked": true,
+    "disablesSaving": true,
+    "sources": [
+      {
+        "name": "GTABase",
+        "url": "https://www.gtabase.com/gta-6/cheats",
+        "retrievedAt": "2026-11-29"
+      }
+    ],
+    "confidence": "unverified",
+    "conflicts": []
+  },
+  {
+    "id": "cheat-amphibious-cars",
+    "name": {
+      "hr": "Vozila plove po vodi",
+      "en": "Cars Drive on Water"
+    },
+    "effect": {
+      "hr": "Omogućuje automobilima vožnju po površini mora i močvara.",
+      "en": "Allows land vehicles to skim across water surfaces."
+    },
+    "category": "vehicles",
+    "input": null,
+    "unlock": {
+      "text": null
+    },
+    "storyLocked": true,
+    "disablesSaving": true,
+    "sources": [
+      {
+        "name": "GTABase",
+        "url": "https://www.gtabase.com/gta-6/cheats",
+        "retrievedAt": "2026-11-29"
+      }
+    ],
+    "confidence": "unverified",
+    "conflicts": []
+  },
+  {
+    "id": "cheat-flying-boats",
+    "name": {
+      "hr": "Leteći čamci",
+      "en": "Flying Boats"
+    },
+    "effect": {
+      "hr": "Plovila dobivaju uzgon pri punoj brzini.",
+      "en": "Boats gain aerodynamic lift at full throttle."
+    },
+    "category": "vehicles",
+    "input": null,
+    "unlock": {
+      "text": null
+    },
+    "storyLocked": true,
+    "disablesSaving": true,
+    "sources": [
+      {
+        "name": "GTABase",
+        "url": "https://www.gtabase.com/gta-6/cheats",
+        "retrievedAt": "2026-11-29"
+      }
+    ],
+    "confidence": "unverified",
+    "conflicts": []
+  },
+  {
+    "id": "cheat-heavy-traffic",
+    "name": {
+      "hr": "Gust promet na cestama",
+      "en": "Heavy Traffic"
+    },
+    "effect": {
+      "hr": "Znatno povećava gustoću prometa u Vice Cityju.",
+      "en": "Dramatically increases traffic density across Leonida."
+    },
+    "category": "world_weather",
+    "input": null,
+    "unlock": {
+      "text": null
+    },
+    "storyLocked": true,
+    "disablesSaving": true,
+    "sources": [
+      {
+        "name": "GTABase",
+        "url": "https://www.gtabase.com/gta-6/cheats",
+        "retrievedAt": "2026-11-29"
+      }
+    ],
+    "confidence": "unverified",
+    "conflicts": []
+  },
+  {
+    "id": "cheat-no-traffic",
+    "name": {
+      "hr": "Prazne ceste (Bez prometa)",
+      "en": "Zero Traffic & Pedestrians"
+    },
+    "effect": {
+      "hr": "Uklanja promet i pješake za čiste stunt skokove.",
+      "en": "Clears roads of traffic and pedestrians for clean stunt runs."
+    },
+    "category": "world_weather",
+    "input": null,
+    "unlock": {
+      "text": null
+    },
+    "storyLocked": true,
+    "disablesSaving": true,
+    "sources": [
+      {
+        "name": "GTABase",
+        "url": "https://www.gtabase.com/gta-6/cheats",
+        "retrievedAt": "2026-11-29"
+      }
+    ],
+    "confidence": "unverified",
+    "conflicts": []
+  },
+  {
+    "id": "cheat-aggressive-drivers",
+    "name": {
+      "hr": "Agresivni vozači",
+      "en": "Aggressive Drivers"
+    },
+    "effect": {
+      "hr": "Svi NPC vozači voze brzo i agresivno.",
+      "en": "Causes all NPC drivers to race and ram aggressively."
+    },
+    "category": "world_weather",
+    "input": null,
+    "unlock": {
+      "text": null
+    },
+    "storyLocked": true,
+    "disablesSaving": true,
+    "sources": [
+      {
+        "name": "GTABase",
+        "url": "https://www.gtabase.com/gta-6/cheats",
+        "retrievedAt": "2026-11-29"
+      }
+    ],
+    "confidence": "unverified",
+    "conflicts": []
+  },
+  {
+    "id": "cheat-riot-mode",
+    "name": {
+      "hr": "Kaos na ulicama (Riot Mode)",
+      "en": "Pedestrian Riot Mode"
+    },
+    "effect": {
+      "hr": "Pješaci postaju neprijateljski nastrojeni i naoružani.",
+      "en": "Turns pedestrians hostile and armed across the city."
+    },
+    "category": "world_weather",
+    "input": null,
+    "unlock": {
+      "text": null
+    },
+    "storyLocked": true,
+    "disablesSaving": true,
+    "sources": [
+      {
+        "name": "GTABase",
+        "url": "https://www.gtabase.com/gta-6/cheats",
+        "retrievedAt": "2026-11-29"
+      }
+    ],
+    "confidence": "unverified",
+    "conflicts": []
+  },
+  {
+    "id": "cheat-neon-night-lock",
+    "name": {
+      "hr": "Zaključaj ponoćno neonsko vrijeme",
+      "en": "Lock Midnight Neon Time"
+    },
+    "effect": {
+      "hr": "Zaustavlja sat u ponoć za fotografiranje i noćne tajne.",
+      "en": "Locks in-game clock to midnight."
+    },
+    "category": "world_weather",
+    "input": null,
+    "unlock": {
+      "text": null
+    },
+    "storyLocked": true,
+    "disablesSaving": true,
+    "sources": [
+      {
+        "name": "GTABase",
+        "url": "https://www.gtabase.com/gta-6/cheats",
+        "retrievedAt": "2026-11-29"
+      }
+    ],
+    "confidence": "unverified",
+    "conflicts": []
+  },
+  {
+    "id": "cheat-noon-sun-lock",
+    "name": {
+      "hr": "Zaključaj podnevno sunce",
+      "en": "Lock High Noon Time"
+    },
+    "effect": {
+      "hr": "Zaključava vrijeme na vedro podne.",
+      "en": "Locks in-game clock to bright noon."
+    },
+    "category": "world_weather",
+    "input": null,
+    "unlock": {
+      "text": null
+    },
+    "storyLocked": true,
+    "disablesSaving": true,
+    "sources": [
+      {
+        "name": "GTABase",
+        "url": "https://www.gtabase.com/gta-6/cheats",
+        "retrievedAt": "2026-11-29"
+      }
+    ],
+    "confidence": "unverified",
+    "conflicts": []
+  },
+  {
+    "id": "cheat-hurricane-mode",
+    "name": {
+      "hr": "Tropski uragan i valovi",
+      "en": "Force Tropical Hurricane"
+    },
+    "effect": {
+      "hr": "Pokreće snažnu oluju s velikim valovima.",
+      "en": "Triggers maximum storm winds, lightning, and ocean swells."
+    },
+    "category": "world_weather",
+    "input": null,
+    "unlock": {
+      "text": null
+    },
+    "storyLocked": true,
+    "disablesSaving": true,
+    "sources": [
+      {
+        "name": "GTABase",
+        "url": "https://www.gtabase.com/gta-6/cheats",
+        "retrievedAt": "2026-11-29"
+      }
+    ],
+    "confidence": "unverified",
+    "conflicts": []
+  },
+  {
+    "id": "cheat-slow-motion-world",
+    "name": {
+      "hr": "Usporeni svijet (Slow-Mo)",
+      "en": "Slow-Motion Gameplay"
+    },
+    "effect": {
+      "hr": "Usporava cijelu simulaciju svijeta.",
+      "en": "Slows overall game physics and time."
+    },
+    "category": "world_weather",
+    "input": null,
+    "unlock": {
+      "text": null
+    },
+    "storyLocked": true,
+    "disablesSaving": true,
+    "sources": [
+      {
+        "name": "GTABase",
+        "url": "https://www.gtabase.com/gta-6/cheats",
+        "retrievedAt": "2026-11-29"
+      }
+    ],
+    "confidence": "unverified",
+    "conflicts": []
+  },
+  {
+    "id": "cheat-fast-clock",
+    "name": {
+      "hr": "Brzi protok vremena",
+      "en": "Fast Forward Clock"
+    },
+    "effect": {
+      "hr": "Ubrzava izmjenu dana i noći 4x.",
+      "en": "Accelerates the day-night cycle by 4x."
+    },
+    "category": "world_weather",
+    "input": null,
+    "unlock": {
+      "text": null
+    },
+    "storyLocked": true,
+    "disablesSaving": true,
+    "sources": [
+      {
+        "name": "GTABase",
+        "url": "https://www.gtabase.com/gta-6/cheats",
+        "retrievedAt": "2026-11-29"
+      }
+    ],
+    "confidence": "unverified",
+    "conflicts": []
+  },
+  {
+    "id": "cheat-clear-wanted",
+    "name": {
+      "hr": "Poništi cijelu potjeru (0 zvjezdica)",
+      "en": "Clear All Wanted Stars"
+    },
+    "effect": {
+      "hr": "Trenutačno uklanja sve zvjezdice potjere policije.",
+      "en": "Immediately clears your entire wanted level to zero."
+    },
+    "category": "wanted_money",
+    "input": null,
+    "unlock": {
+      "text": null
+    },
+    "storyLocked": true,
+    "disablesSaving": true,
+    "sources": [
+      {
+        "name": "GTABase",
+        "url": "https://www.gtabase.com/gta-6/cheats",
+        "retrievedAt": "2026-11-29"
+      }
+    ],
+    "confidence": "unverified",
+    "conflicts": []
+  },
+  {
+    "id": "cheat-never-wanted",
+    "name": {
+      "hr": "Bez potjere policije (Never Wanted)",
+      "en": "Disable Police Wanted Level"
+    },
+    "effect": {
+      "hr": "Policija ne reagira na prekršaje dok je šifra aktivna.",
+      "en": "Prevents gaining wanted stars while active."
+    },
+    "category": "wanted_money",
+    "input": null,
+    "unlock": {
+      "text": null
+    },
+    "storyLocked": true,
+    "disablesSaving": true,
+    "sources": [
+      {
+        "name": "GTABase",
+        "url": "https://www.gtabase.com/gta-6/cheats",
+        "retrievedAt": "2026-11-29"
+      }
+    ],
+    "confidence": "unverified",
+    "conflicts": []
+  },
+  {
+    "id": "cheat-max-wanted",
+    "name": {
+      "hr": "Maksimalna potjera (5/6 zvjezdica)",
+      "en": "Maximum Wanted Level"
+    },
+    "effect": {
+      "hr": "Trenutačno podiže potjeru na najvišu razinu.",
+      "en": "Sets police response to maximum stars immediately."
+    },
+    "category": "wanted_money",
+    "input": null,
+    "unlock": {
+      "text": null
+    },
+    "storyLocked": true,
+    "disablesSaving": true,
+    "sources": [
+      {
+        "name": "GTABase",
+        "url": "https://www.gtabase.com/gta-6/cheats",
+        "retrievedAt": "2026-11-29"
+      }
+    ],
+    "confidence": "unverified",
+    "conflicts": []
+  },
+  {
+    "id": "cheat-alligator-frenzy",
+    "name": {
+      "hr": "Agresivni aligatori u Grassriversu",
+      "en": "Wildlife Frenzy"
+    },
+    "effect": {
+      "hr": "Divlje životinje napadaju sve u blizini.",
+      "en": "Makes Leonida wildlife hyper-aggressive."
+    },
+    "category": "world_weather",
+    "input": null,
+    "unlock": {
+      "text": null
+    },
+    "storyLocked": true,
+    "disablesSaving": true,
+    "sources": [
+      {
+        "name": "GTABase",
+        "url": "https://www.gtabase.com/gta-6/cheats",
+        "retrievedAt": "2026-11-29"
+      }
+    ],
+    "confidence": "unverified",
+    "conflicts": []
+  },
+  {
+    "id": "cheat-big-head-mode",
+    "name": {
+      "hr": "Velike glave (Big Head Mode)",
+      "en": "Big Head Mode (Unconfirmed)"
+    },
+    "effect": {
+      "hr": "Komično povećava glave likova.",
+      "en": "Comically enlarges character heads."
+    },
+    "category": "player",
+    "input": null,
+    "unlock": {
+      "text": null
+    },
+    "storyLocked": true,
+    "disablesSaving": true,
+    "sources": [
+      {
+        "name": "GTABase",
+        "url": "https://www.gtabase.com/gta-6/cheats",
+        "retrievedAt": "2026-11-29"
+      }
+    ],
+    "confidence": "unverified",
+    "conflicts": []
+  }
+]

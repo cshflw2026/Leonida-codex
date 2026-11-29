@@ -1,0 +1,602 @@
+[
+  {
+    "id": "safehouse-jason-keys",
+    "title": {
+      "hr": "Jasonova kuća u Leonida Keys (Key Lento)",
+      "en": "Jason's Safehouse (Key Lento / Leonida Keys)"
+    },
+    "summary": {
+      "hr": "Početna sigurna kuća i spremište oružja u Leonida Keysu s pristupom pristaništu za čamce.",
+      "en": "Early-game safehouse, wardrobe, and weapon stash in the Leonida Keys with direct boat dock access."
+    },
+    "region": "leonida_keys",
+    "category": "safehouse",
+    "status": "confirmed",
+    "timeWindow": { "hr": "Bilo kada", "en": "Anytime", "nightOnly": false },
+    "reward": { "hr": "Spremanje igre, ormar i vez za čamac", "en": "Save point, wardrobe & boat dock" },
+    "estimatedMinutes": 5,
+    "spoilerLevel": 0,
+    "coords": { "x": 8895, "y": 12720, "approximate": true },
+    "sources": [
+      { "name": "GTABase", "url": "https://www.gtabase.com/gta-6/map", "retrievedAt": "2026-11-29" }
+    ],
+    "confidence": "high",
+    "lastVerified": "2026-11-29"
+  },
+  {
+    "id": "safehouse-lucia-little-cuba",
+    "title": {
+      "hr": "Lucijin stan (Little Cuba, Vice City)",
+      "en": "Lucia's Apartment (Little Cuba, Vice City)"
+    },
+    "summary": {
+      "hr": "Gradsko skrovište u Little Cubi blizu centra Vice Cityja s garažom i pločom za planiranje.",
+      "en": "Urban safehouse in Little Cuba near Downtown Vice City with garage storage and planning board."
+    },
+    "region": "vice_city",
+    "category": "safehouse",
+    "status": "confirmed",
+    "timeWindow": { "hr": "Bilo kada", "en": "Anytime", "nightOnly": false },
+    "reward": { "hr": "Garaža i spremanje igre", "en": "Garage & save point" },
+    "estimatedMinutes": 5,
+    "spoilerLevel": 0,
+    "coords": { "x": 9810, "y": 8830, "approximate": true },
+    "sources": [
+      { "name": "IGN", "url": "https://www.ign.com/maps/gta-6/leonida", "retrievedAt": "2026-11-29" }
+    ],
+    "confidence": "medium",
+    "lastVerified": "2026-11-29"
+  },
+  {
+    "id": "safehouse-ocean-beach-penthouse",
+    "title": {
+      "hr": "Penthouse na Ocean Beachu (Vice Beach)",
+      "en": "Ocean Beach Penthouse Suite (Vice Beach)"
+    },
+    "summary": {
+      "hr": "Luksuzna sigurna kuća uz Ocean Drive s pogledom na plažu i heliodromom u blizini.",
+      "en": "High-end coastal safehouse off Ocean Drive with beachfront view and nearby helipad access."
+    },
+    "region": "vice_city",
+    "category": "safehouse",
+    "status": "reported",
+    "timeWindow": { "hr": "Bilo kada", "en": "Anytime", "nightOnly": false },
+    "reward": { "hr": "Luksuzna garaža (6 vozila)", "en": "6-car luxury garage" },
+    "estimatedMinutes": 5,
+    "spoilerLevel": 1,
+    "coords": { "x": 11710, "y": 8640, "approximate": true },
+    "sources": [
+      { "name": "GTABase", "url": "https://www.gtabase.com/gta-6/map", "retrievedAt": "2026-11-29" }
+    ],
+    "confidence": "medium",
+    "lastVerified": "2026-11-29"
+  },
+  {
+    "id": "safehouse-port-gellhorn-motel",
+    "title": {
+      "hr": "Soba u Starlet Motelu (Port Gellhorn)",
+      "en": "Starlet Motel Room (Port Gellhorn)"
+    },
+    "summary": {
+      "hr": "Sigurna kuća uz zapadnu obalu pogodna za istraživanje Kelly Countyja i noćnog NLO susreta.",
+      "en": "West-coast safehouse ideal for staging Kelly County runs and the late-night UFO encounter."
+    },
+    "region": "port_gellhorn",
+    "category": "safehouse",
+    "status": "confirmed",
+    "timeWindow": { "hr": "Bilo kada", "en": "Anytime", "nightOnly": false },
+    "reward": { "hr": "Sigurno spremanje na zapadu mape", "en": "West-map save & fast-sleep hub" },
+    "estimatedMinutes": 5,
+    "spoilerLevel": 0,
+    "coords": { "x": 6265, "y": 6250, "approximate": true },
+    "sources": [
+      { "name": "Leonidaverse", "url": "https://leonidaverse.com/", "retrievedAt": "2026-11-29" }
+    ],
+    "confidence": "medium",
+    "lastVerified": "2026-11-29"
+  },
+  {
+    "id": "safehouse-ambrosia-hideout",
+    "title": {
+      "hr": "Industrijsko skrovište u Ambrosiji",
+      "en": "Ambrosia Industrial Hideout"
+    },
+    "summary": {
+      "hr": "Skladišno skrovište istočno od jezera Leonida s radionicom i prostorom za teška vozila.",
+      "en": "Warehouse hideout east of Lake Leonida with vehicle bay and heavy equipment storage."
+    },
+    "region": "ambrosia",
+    "category": "safehouse",
+    "status": "reported",
+    "timeWindow": { "hr": "Bilo kada", "en": "Anytime", "nightOnly": false },
+    "reward": { "hr": "Spremište i garaža", "en": "Stash & garage" },
+    "estimatedMinutes": 5,
+    "spoilerLevel": 0,
+    "coords": { "x": 8690, "y": 6295, "approximate": true },
+    "sources": [
+      { "name": "IGN", "url": "https://www.ign.com/maps/gta-6/leonida", "retrievedAt": "2026-11-29" }
+    ],
+    "confidence": "medium",
+    "lastVerified": "2026-11-29"
+  },
+  {
+    "id": "safehouse-kalaga-cabin",
+    "title": {
+      "hr": "Lovačka koliba na Mount Kalagi",
+      "en": "Mount Kalaga Ranger Cabin"
+    },
+    "summary": {
+      "hr": "Planinska koliba u Nacionalnom parku Mount Kalaga za spremanje igre i planiranje lova.",
+      "en": "Mountain cabin inside Mount Kalaga National Park for saving and backcountry hunting."
+    },
+    "region": "mount_kalaga",
+    "category": "safehouse",
+    "status": "reported",
+    "timeWindow": { "hr": "Bilo kada", "en": "Anytime", "nightOnly": false },
+    "reward": { "hr": "Planinsko skrovište", "en": "Backcountry save point" },
+    "estimatedMinutes": 5,
+    "spoilerLevel": 0,
+    "coords": { "x": 8220, "y": 4480, "approximate": true },
+    "sources": [
+      { "name": "GTABase", "url": "https://www.gtabase.com/gta-6/map", "retrievedAt": "2026-11-29" }
+    ],
+    "confidence": "medium",
+    "lastVerified": "2026-11-29"
+  },
+  {
+    "id": "shop-ocean-beach-gym",
+    "title": {
+      "hr": "Teretana na plaži Ocean Beach (Treninzi)",
+      "en": "Ocean Beach Outdoor Gym & Boxing Ring"
+    },
+    "summary": {
+      "hr": "Otvorena teretana na Ocean Beachu. Serije treninga pune brojač za šifre Brzi sprint i Eksplozivni udarci.",
+      "en": "Beachfront workout park on Ocean Beach. Completing sets advances the Fast Run & Explosive Melee cheat counters."
+    },
+    "region": "vice_city",
+    "category": "shop_service",
+    "status": "confirmed",
+    "timeWindow": { "hr": "Bilo kada", "en": "Anytime", "nightOnly": false },
+    "reward": { "hr": "Snaga, izdržljivost i napredak brojača", "en": "Strength, stamina & workout counter progress" },
+    "estimatedMinutes": 10,
+    "spoilerLevel": 0,
+    "coords": { "x": 11755, "y": 8695, "approximate": true },
+    "sources": [
+      { "name": "GTABase", "url": "https://www.gtabase.com/gta-6/map", "retrievedAt": "2026-11-29" }
+    ],
+    "confidence": "high",
+    "lastVerified": "2026-11-29"
+  },
+  {
+    "id": "shop-vice-city-customs",
+    "title": {
+      "hr": "Leonida Customs — Crosstown radionica",
+      "en": "Leonida Customs (Crosstown Mod Shop)"
+    },
+    "summary": {
+      "hr": "Glavna auto-radionica u Vice Cityju za popravak, oklop, skidanje potjere promjenom boje i tuning.",
+      "en": "Central Vice City vehicle mod shop for armor upgrades, performance tuning, and respray wanted-level clears."
+    },
+    "region": "vice_city",
+    "category": "shop_service",
+    "status": "confirmed",
+    "timeWindow": { "hr": "Bilo kada", "en": "Anytime", "nightOnly": false },
+    "reward": { "hr": "Tuning i uklanjanje potjere", "en": "Vehicle tuning & wanted reset" },
+    "estimatedMinutes": 5,
+    "spoilerLevel": 0,
+    "coords": { "x": 10110, "y": 8210, "approximate": true },
+    "sources": [
+      { "name": "IGN", "url": "https://www.ign.com/maps/gta-6/leonida", "retrievedAt": "2026-11-29" }
+    ],
+    "confidence": "high",
+    "lastVerified": "2026-11-29"
+  },
+  {
+    "id": "shop-port-gellhorn-customs",
+    "title": {
+      "hr": "Leonida Customs — Port Gellhorn",
+      "en": "Leonida Customs (Port Gellhorn)"
+    },
+    "summary": {
+      "hr": "Zapadna auto-radionica za brzi popravak i pripremu terenskih vozila.",
+      "en": "West-coast mod shop for off-road upgrades and quick repairs."
+    },
+    "region": "port_gellhorn",
+    "category": "shop_service",
+    "status": "confirmed",
+    "timeWindow": { "hr": "Bilo kada", "en": "Anytime", "nightOnly": false },
+    "reward": { "hr": "Tuning vozila", "en": "Vehicle customization" },
+    "estimatedMinutes": 5,
+    "spoilerLevel": 0,
+    "coords": { "x": 6230, "y": 6270, "approximate": true },
+    "sources": [
+      { "name": "GTABase", "url": "https://www.gtabase.com/gta-6/map", "retrievedAt": "2026-11-29" }
+    ],
+    "confidence": "medium",
+    "lastVerified": "2026-11-29"
+  },
+  {
+    "id": "shop-ambrosia-customs",
+    "title": {
+      "hr": "Ambrosia Radionica i servis kamiona",
+      "en": "Ambrosia Auto & Heavy Customs"
+    },
+    "summary": {
+      "hr": "Servisna radionica uz industrijsku zonu Ambrosije pogodna za teška vozila i motore.",
+      "en": "Industrial garage in Ambrosia supporting heavy trucks, muscle cars, and bikes."
+    },
+    "region": "ambrosia",
+    "category": "shop_service",
+    "status": "reported",
+    "timeWindow": { "hr": "Bilo kada", "en": "Anytime", "nightOnly": false },
+    "reward": { "hr": "Popravak i tuning", "en": "Repairs & upgrades" },
+    "estimatedMinutes": 5,
+    "spoilerLevel": 0,
+    "coords": { "x": 8655, "y": 6260, "approximate": true },
+    "sources": [
+      { "name": "IGN", "url": "https://www.ign.com/maps/gta-6/leonida", "retrievedAt": "2026-11-29" }
+    ],
+    "confidence": "medium",
+    "lastVerified": "2026-11-29"
+  },
+  {
+    "id": "shop-downtown-ammunation",
+    "title": {
+      "hr": "Downtown Ammu-Nation i streljana",
+      "en": "Downtown Vice City Ammu-Nation & Range"
+    },
+    "summary": {
+      "hr": "Oružarnica sa streljanom u centru Vice Cityja; zlatne medalje otključavaju šifru za sva oružja i usporeno ciljanje.",
+      "en": "Central Vice City gun store with indoor range; Gold Medals advance All Weapons & Slow-Motion Aim cheats."
+    },
+    "region": "vice_city",
+    "category": "shop_service",
+    "status": "confirmed",
+    "timeWindow": { "hr": "Bilo kada", "en": "Anytime", "nightOnly": false },
+    "reward": { "hr": "Oružje, pancirka i medalje streljane", "en": "Weapons, armor & range medals" },
+    "estimatedMinutes": 15,
+    "spoilerLevel": 0,
+    "coords": { "x": 10250, "y": 8920, "approximate": true },
+    "sources": [
+      { "name": "GTABase", "url": "https://www.gtabase.com/gta-6/map", "retrievedAt": "2026-11-29" }
+    ],
+    "confidence": "high",
+    "lastVerified": "2026-11-29"
+  },
+  {
+    "id": "shop-jack-of-hearts-club",
+    "title": {
+      "hr": "Noćni klub Jack of Hearts (Vice Beach)",
+      "en": "Jack of Hearts Nightclub (Vice Beach)"
+    },
+    "summary": {
+      "hr": "Kultni noćni klub na Vice Beachu s mini-igrama, pićem i sporednim susretima nakon sumraka.",
+      "en": "Iconic Vice Beach nightclub featuring nightlife activities, drinks, and evening encounters."
+    },
+    "region": "vice_city",
+    "category": "shop_service",
+    "status": "confirmed",
+    "timeWindow": { "hr": "Najživlje noću", "en": "Peak activity at night", "nightOnly": false },
+    "reward": { "hr": "Noćne aktivnosti i sporedni kontakti", "en": "Nightlife & side contacts" },
+    "estimatedMinutes": 10,
+    "spoilerLevel": 0,
+    "coords": { "x": 11735, "y": 8610, "approximate": true },
+    "sources": [
+      { "name": "IGN", "url": "https://www.ign.com/maps/gta-6/leonida", "retrievedAt": "2026-11-29" }
+    ],
+    "confidence": "high",
+    "lastVerified": "2026-11-29"
+  },
+  {
+    "id": "shop-keys-marina-pawn",
+    "title": {
+      "hr": "Marina i zalagaonica u Key Lentu",
+      "en": "Key Lento Marina & Bait Pawn"
+    },
+    "summary": {
+      "hr": "Obalna trgovina i zalagaonica u Leonida Keysu za prodaju pronađenih satova, dublona i pronalazaka iz ronjenja.",
+      "en": "Keys marina shop & pawn counter for fencing salvaged watches, doubloons, and diving loot."
+    },
+    "region": "leonida_keys",
+    "category": "shop_service",
+    "status": "reported",
+    "timeWindow": { "hr": "Bilo kada", "en": "Anytime", "nightOnly": false },
+    "reward": { "hr": "Otkup kolekcionarskog plijena", "en": "Sell salvaged collectibles" },
+    "estimatedMinutes": 10,
+    "spoilerLevel": 0,
+    "coords": { "x": 8860, "y": 13075, "approximate": true },
+    "sources": [
+      { "name": "Leonidaverse", "url": "https://leonidaverse.com/", "retrievedAt": "2026-11-29" }
+    ],
+    "confidence": "medium",
+    "lastVerified": "2026-11-29"
+  },
+  {
+    "id": "shop-bayside-boat-service",
+    "title": {
+      "hr": "Bayside Marina — servis glisera i gorivo",
+      "en": "Bayside Marina Boat & Fuel Dock"
+    },
+    "summary": {
+      "hr": "Pristanište između Vice Cityja i Vice Beacha za kupnju, popravak i iznajmljivanje vodenih vozila.",
+      "en": "Waterfront marina between Downtown and Vice Beach for boat repairs, fuel, and rentals."
+    },
+    "region": "vice_city",
+    "category": "shop_service",
+    "status": "confirmed",
+    "timeWindow": { "hr": "Bilo kada", "en": "Anytime", "nightOnly": false },
+    "reward": { "hr": "Vez i najam čamaca", "en": "Boat dock & rentals" },
+    "estimatedMinutes": 5,
+    "spoilerLevel": 0,
+    "coords": { "x": 10530, "y": 7960, "approximate": true },
+    "sources": [
+      { "name": "GTABase", "url": "https://www.gtabase.com/gta-6/map", "retrievedAt": "2026-11-29" }
+    ],
+    "confidence": "high",
+    "lastVerified": "2026-11-29"
+  },
+  {
+    "id": "shop-big-pine-outfitter",
+    "title": {
+      "hr": "Big Pine lovačka i terenska oprema",
+      "en": "Big Pine Surplus & Outfitter"
+    },
+    "summary": {
+      "hr": "Trgovina opremom na rubu Grassriversa — idealna za nabavu baterijske lampe i streljiva prije ulaska u močvaru.",
+      "en": "Edge-of-swamp outfitter ideal for stocking flashlights, armor, and ammo before Grassrivers runs."
+    },
+    "region": "grassrivers",
+    "category": "shop_service",
+    "status": "reported",
+    "timeWindow": { "hr": "Bilo kada", "en": "Anytime", "nightOnly": false },
+    "reward": { "hr": "Svjetiljka, oprema i streljivo", "en": "Flashlights, gear & ammo" },
+    "estimatedMinutes": 5,
+    "spoilerLevel": 0,
+    "coords": { "x": 7130, "y": 10110, "approximate": true },
+    "sources": [
+      { "name": "HeistAtlas", "url": "https://heistatlas.com/", "retrievedAt": "2026-11-29" }
+    ],
+    "confidence": "medium",
+    "lastVerified": "2026-11-29"
+  },
+  {
+    "id": "vehicle-vcia-helipad",
+    "title": {
+      "hr": "Heliodrom VCIA (Maverick / Buzzard)",
+      "en": "VCIA Executive Helipad (Maverick / Buzzard)"
+    },
+    "summary": {
+      "hr": "Heliodrom na rubu međunarodne zračne luke Vice City — pouzdan spawn lakih i borbenih helikoptera.",
+      "en": "Airport perimeter helipad with reliable Maverick and Buzzard spawns for rapid cross-map travel."
+    },
+    "region": "vice_city",
+    "category": "vehicle_spawn",
+    "status": "confirmed",
+    "timeWindow": { "hr": "Bilo kada", "en": "Anytime", "nightOnly": false },
+    "reward": { "hr": "Helikopter za brzo pretraživanje", "en": "Helicopter air transport" },
+    "estimatedMinutes": 5,
+    "spoilerLevel": 0,
+    "coords": { "x": 8890, "y": 9410, "approximate": true },
+    "sources": [
+      { "name": "GTABase", "url": "https://www.gtabase.com/gta-6/map", "retrievedAt": "2026-11-29" }
+    ],
+    "confidence": "high",
+    "lastVerified": "2026-11-29"
+  },
+  {
+    "id": "vehicle-starfish-yacht",
+    "title": {
+      "hr": "Pristanište Starfish Island (Brzi gliseri)",
+      "en": "Starfish Island Yacht & Speedboat Dock"
+    },
+    "summary": {
+      "hr": "Privatni gatovi na Starfish Islandu gdje se često stvaraju luksuzni gliseri i vodeni skuteri.",
+      "en": "Luxury mansion piers on Starfish Island spawning high-speed offshore boats and jet skis."
+    },
+    "region": "vice_city",
+    "category": "vehicle_spawn",
+    "status": "confirmed",
+    "timeWindow": { "hr": "Danju i predvečer", "en": "Daytime & dusk", "nightOnly": false },
+    "reward": { "hr": "Brzi gliser", "en": "Luxury speedboat" },
+    "estimatedMinutes": 5,
+    "spoilerLevel": 0,
+    "coords": { "x": 11120, "y": 8555, "approximate": true },
+    "sources": [
+      { "name": "IGN", "url": "https://www.ign.com/maps/gta-6/leonida", "retrievedAt": "2026-11-29" }
+    ],
+    "confidence": "high",
+    "lastVerified": "2026-11-29"
+  },
+  {
+    "id": "vehicle-grassrivers-airboat-hamlet",
+    "title": {
+      "hr": "Airboat dok u Hamletu (Grassrivers)",
+      "en": "Hamlet Swamp Airboat Dock (Grassrivers)"
+    },
+    "summary": {
+      "hr": "Močvarni mol južno od Hamleta s brzim čamcem s ventilatorom za kretanje po plitkom Grassriversu.",
+      "en": "Swamp airboat mooring near Hamlet ideal for navigating shallow Grassrivers channels."
+    },
+    "region": "grassrivers",
+    "category": "vehicle_spawn",
+    "status": "confirmed",
+    "timeWindow": { "hr": "Bilo kada", "en": "Anytime", "nightOnly": false },
+    "reward": { "hr": "Grassrivers Airboat", "en": "Swamp Airboat" },
+    "estimatedMinutes": 5,
+    "spoilerLevel": 0,
+    "coords": { "x": 8740, "y": 11090, "approximate": true },
+    "sources": [
+      { "name": "GTABase", "url": "https://www.gtabase.com/gta-6/map", "retrievedAt": "2026-11-29" }
+    ],
+    "confidence": "high",
+    "lastVerified": "2026-11-29"
+  },
+  {
+    "id": "vehicle-grassrivers-airboat-pelican",
+    "title": {
+      "hr": "Airboat stanica Pelican Valley",
+      "en": "Pelican Valley Airboat Launch"
+    },
+    "summary": {
+      "hr": "Polazište duboko u močvari blizu staništa Skunk Apea.",
+      "en": "Deep-swamp airboat launch close to Skunk Ape sightings."
+    },
+    "region": "grassrivers",
+    "category": "vehicle_spawn",
+    "status": "confirmed",
+    "timeWindow": { "hr": "Bilo kada", "en": "Anytime", "nightOnly": false },
+    "reward": { "hr": "Airboat", "en": "Swamp Airboat" },
+    "estimatedMinutes": 5,
+    "spoilerLevel": 0,
+    "coords": { "x": 8065, "y": 11620, "approximate": true },
+    "sources": [
+      { "name": "Red Bull Gaming", "url": "https://www.redbull.com/", "retrievedAt": "2026-11-29" }
+    ],
+    "confidence": "medium",
+    "lastVerified": "2026-11-29"
+  },
+  {
+    "id": "vehicle-bunker-tank",
+    "title": {
+      "hr": "Tenk Hauners Ridgway (Bunker Big Pine)",
+      "en": "Hauners Ridgway Tank (Big Pine Bunker)"
+    },
+    "summary": {
+      "hr": "Oklopno vozilo unutar zapečaćene komore predsjedničkog bunkera nakon unosa koda 085355.",
+      "en": "Armored tank parked inside the Presidential Bunker vault once unlocked with keypad code 085355."
+    },
+    "region": "grassrivers",
+    "category": "vehicle_spawn",
+    "status": "confirmed",
+    "timeWindow": { "hr": "Bilo kada (zahtijeva kod 085355)", "en": "Anytime (requires code 085355)", "nightOnly": false },
+    "reward": { "hr": "Tenk Hauners Ridgway", "en": "Hauners Ridgway Tank" },
+    "estimatedMinutes": 15,
+    "spoilerLevel": 1,
+    "coords": { "x": 6825, "y": 9952, "approximate": false },
+    "sources": [
+      { "name": "Beebom", "url": "https://beebom.com/", "retrievedAt": "2026-11-29" }
+    ],
+    "confidence": "high",
+    "lastVerified": "2026-11-29"
+  },
+  {
+    "id": "vehicle-gambit-submersible",
+    "title": {
+      "hr": "Podmornica i ronilačka platforma (Gambit Bay)",
+      "en": "Offshore Submersible & Dive Rig (Gambit Bay)"
+    },
+    "summary": {
+      "hr": "Morska platforma južno od Vice-Dalea sa sigurnim pristupom mini-podmornici za istraživanje dubokih olupina.",
+      "en": "Offshore dive platform south of Vice-Dale spawning a mini-submersible for deep seabed wrecks."
+    },
+    "region": "offshore",
+    "category": "vehicle_spawn",
+    "status": "reported",
+    "timeWindow": { "hr": "Bilo kada", "en": "Anytime", "nightOnly": false },
+    "reward": { "hr": "Mini-podmornica", "en": "Mini-submersible" },
+    "estimatedMinutes": 10,
+    "spoilerLevel": 0,
+    "coords": { "x": 9690, "y": 12630, "approximate": true },
+    "sources": [
+      { "name": "Leonidaverse", "url": "https://leonidaverse.com/", "retrievedAt": "2026-11-29" }
+    ],
+    "confidence": "medium",
+    "lastVerified": "2026-11-29"
+  },
+  {
+    "id": "vehicle-ocean-beach-cheetah",
+    "title": {
+      "hr": "Grotti Cheetah Classic (Ocean Drive parking)",
+      "en": "Grotti Cheetah Classic Spawn (Ocean Beach)"
+    },
+    "summary": {
+      "hr": "Klasični sportski automobil parkiran ispred neonskih hotela na Ocean Beachu.",
+      "en": "Retro Vice City supercar frequently parked along Ocean Beach hotel valet strips."
+    },
+    "region": "vice_city",
+    "category": "vehicle_spawn",
+    "status": "confirmed",
+    "timeWindow": { "hr": "Najčešće predvečer i noću", "en": "Common at dusk & night", "nightOnly": false },
+    "reward": { "hr": "Grotti Cheetah Classic", "en": "Grotti Cheetah Classic" },
+    "estimatedMinutes": 5,
+    "spoilerLevel": 0,
+    "coords": { "x": 11780, "y": 8650, "approximate": true },
+    "sources": [
+      { "name": "GTABase", "url": "https://www.gtabase.com/gta-6/map", "retrievedAt": "2026-11-29" }
+    ],
+    "confidence": "medium",
+    "lastVerified": "2026-11-29"
+  },
+  {
+    "id": "vehicle-key-lento-seaplane",
+    "title": {
+      "hr": "Hidroavion Dodo (Key Lento dok)",
+      "en": "Dodo Seaplane Dock (Key Lento)"
+    },
+    "summary": {
+      "hr": "Mali hidroavion privezan uz drveni gat u Key Lentu za let iznad Leonida Keysa i otvorenog mora.",
+      "en": "Floatplane moored at Key Lento pier for aerial island hopping across the Keys."
+    },
+    "region": "leonida_keys",
+    "category": "vehicle_spawn",
+    "status": "reported",
+    "timeWindow": { "hr": "Bilo kada", "en": "Anytime", "nightOnly": false },
+    "reward": { "hr": "Hidroavion Dodo", "en": "Dodo Seaplane" },
+    "estimatedMinutes": 5,
+    "spoilerLevel": 0,
+    "coords": { "x": 8830, "y": 13110, "approximate": true },
+    "sources": [
+      { "name": "IGN", "url": "https://www.ign.com/maps/gta-6/leonida", "retrievedAt": "2026-11-29" }
+    ],
+    "confidence": "medium",
+    "lastVerified": "2026-11-29"
+  },
+  {
+    "id": "vehicle-lake-leonida-seaplane",
+    "title": {
+      "hr": "Hidroavion i hoverkraft (Lake Leonida)",
+      "en": "Lake Leonida Seaplane & Hovercraft Dock"
+    },
+    "summary": {
+      "hr": "Sjeverna obala jezera Leonida s brzim pristupom zrakoplovu za prelet Mount Kalage.",
+      "en": "North Lake Leonida shoreline launch offering quick flight access over Mount Kalaga."
+    },
+    "region": "ambrosia",
+    "category": "vehicle_spawn",
+    "status": "reported",
+    "timeWindow": { "hr": "Bilo kada", "en": "Anytime", "nightOnly": false },
+    "reward": { "hr": "Hidroavion", "en": "Seaplane" },
+    "estimatedMinutes": 5,
+    "spoilerLevel": 0,
+    "coords": { "x": 9240, "y": 5710, "approximate": true },
+    "sources": [
+      { "name": "HeistAtlas", "url": "https://heistatlas.com/", "retrievedAt": "2026-11-29" }
+    ],
+    "confidence": "medium",
+    "lastVerified": "2026-11-29"
+  },
+  {
+    "id": "vehicle-port-vice-chopper",
+    "title": {
+      "hr": "Teretni helikopter (Port Vice City)",
+      "en": "Port Vice City Cargo Helipad"
+    },
+    "summary": {
+      "hr": "Lučki heliodrom kod kontejnerskog terminala s povremenim spawnom teškog transportnog helikoptera.",
+      "en": "Industrial container-terminal helipad occasionally spawning heavy transport helicopters."
+    },
+    "region": "vice_city",
+    "category": "vehicle_spawn",
+    "status": "reported",
+    "timeWindow": { "hr": "Danju", "en": "Daytime", "nightOnly": false },
+    "reward": { "hr": "Transportni helikopter", "en": "Heavy Cargo Chopper" },
+    "estimatedMinutes": 5,
+    "spoilerLevel": 0,
+    "coords": { "x": 11080, "y": 9240, "approximate": true },
+    "sources": [
+      { "name": "GTABase", "url": "https://www.gtabase.com/gta-6/map", "retrievedAt": "2026-11-29" }
+    ],
+    "confidence": "medium",
+    "lastVerified": "2026-11-29"
+  }
+]

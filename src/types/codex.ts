@@ -1,42 +1,14 @@
-import type {LeonidaRegion, LocalizedText, SourceRef} from './secret';
+import type {ConfidenceLevel, LeonidaRegion, LocalizedText, SourceRef} from './secret';
 
 export interface CounterItem {
   id: string;
   name: LocalizedText;
-  category: 'collectibles' | 'challenges' | 'activities' | 'world';
+  description: LocalizedText;
+  category: 'collectible' | 'stunt' | 'combat' | 'fitness' | 'exploration';
   target: number;
   linkedCheatIds: string[];
   region?: LeonidaRegion;
-  secretIds?: string[];
-}
-
-export type MysteryStatus = 'investigating' | 'debunked' | 'solved_by_me';
-
-export interface MysteryEvidence {
-  id: string;
-  text: string;
-  createdAt: string;
-}
-
-export interface MysteryEntry {
-  id: string;
-  secretId?: string;
-  title: string;
-  region?: LeonidaRegion;
-  status: MysteryStatus;
-  theoryNotes: string;
-  evidence: MysteryEvidence[];
-  photoIds: string[];
-  updatedAt: string;
-}
-
-export interface MysteryPhoto {
-  id: string;
-  mysteryId: string;
-  blob: Blob;
-  mimeType: string;
-  caption: string;
-  createdAt: string;
+  linkedCategory?: string;
 }
 
 export type TrophyGrade = 'bronze' | 'silver' | 'gold' | 'platinum';
@@ -51,6 +23,35 @@ export interface TrophyItem {
   linkedSecretId?: string;
   guideNote?: LocalizedText;
   sources: SourceRef[];
+  confidence: ConfidenceLevel;
+}
+
+export type MysteryStatus = 'investigating' | 'debunked' | 'solved_by_me';
+
+export interface MysteryEvidence {
+  id: string;
+  text: string;
+  createdAt: string;
+}
+
+export interface MysteryEntry {
+  id: string;
+  secretId?: string;
+  title: string;
+  status: MysteryStatus;
+  theoryNotes: string;
+  evidence: MysteryEvidence[];
+  photoIds: string[];
+  updatedAt: string;
+}
+
+export interface MysteryPhotoRecord {
+  id: string;
+  mysteryId: string;
+  blob: Blob;
+  mimeType: string;
+  caption: string;
+  createdAt: string;
 }
 
 export interface QuizQuestion {
@@ -60,12 +61,39 @@ export interface QuizQuestion {
   correctIndex: number;
   explanation: LocalizedText;
   spoilerLevel: 0 | 1 | 2;
-  source: SourceRef;
+  sourceRef: SourceRef;
 }
 
-export type AppLanguage = 'hr' | 'en';
-export type MainTab = 'atlas' | 'cheats' | 'mysteries' | 'more';
-export type MoreSubTab = 'planner' | 'trophies' | 'daily' | 'backup';
+export interface SecretStateRecord {
+  secretId: string;
+  found: boolean;
+  favorite: boolean;
+  personalNote: string;
+  updatedAt: string;
+}
+
+export interface CounterStateRecord {
+  counterId: string;
+  current: number;
+  updatedAt: string;
+}
+
+export interface TrophyStateRecord {
+  trophyId: string;
+  unlocked: boolean;
+  updatedAt: string;
+}
+
+export interface QuizProgressRecord {
+  questionId: string;
+  answeredCorrectly: boolean;
+  lastAnsweredAt: string;
+}
+
+export interface PreferenceRecord {
+  key: string;
+  value: string | boolean;
+}
 
 export interface SerializedMysteryPhoto {
   id: string;
@@ -76,40 +104,28 @@ export interface SerializedMysteryPhoto {
   createdAt: string;
 }
 
-export interface CodexBackupPayload {
-  secretStates: Array<{
-    secretId: string;
-    found: boolean;
-    favorite: boolean;
-    personalNote: string;
-    updatedAt: string;
-  }>;
-  counterStates: Array<{
-    counterId: string;
-    current: number;
-    updatedAt: string;
-  }>;
-  mysteryEntries: MysteryEntry[];
-  mysteryPhotos: SerializedMysteryPhoto[];
-  trophyStates: Array<{
-    trophyId: string;
-    unlocked: boolean;
-    updatedAt: string;
-  }>;
-  quizProgress: Array<{
-    questionId: string;
-    answeredCorrectly: boolean;
-    lastAnsweredAt: string;
-  }>;
-  preferences: Array<{
-    key: string;
-    value: string | boolean | number;
-  }>;
+export interface CustomPin {
+  id: string;
+  title: string;
+  note: string;
+  color: string;
+  x: number;
+  y: number;
+  createdAt: string;
 }
 
-export interface CodexBackupEnvelope {
+export interface BackupEnvelope {
   schemaVersion: 1;
-  app: 'gta-vi-codex';
   exportedAt: string;
-  data: CodexBackupPayload;
+  app: 'gta-vi-codex';
+  data: {
+    secretStates: SecretStateRecord[];
+    counterStates: CounterStateRecord[];
+    mysteryEntries: MysteryEntry[];
+    mysteryPhotos: SerializedMysteryPhoto[];
+    trophyStates: TrophyStateRecord[];
+    quizProgress: QuizProgressRecord[];
+    preferences: PreferenceRecord[];
+    customPins?: CustomPin[];
+  };
 }

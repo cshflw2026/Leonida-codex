@@ -1,57 +1,55 @@
-import type {CodexBackupEnvelope, MysteryPhoto, SerializedMysteryPhoto} from '@/src/types';
-import {codexDb, type CodexDatabase} from './codexDb';
+import type {BackupEnvelope, MysteryPhotoRecord, SerializedMysteryPhoto} from '../types/codex';
+import {codexDb} from './codexDb';
 
 function blobToDataUrl(blob: Blob): Promise<string> {
   return new Promise((resolve, reject) => {
     const reader = new FileReader();
-    reader.onloadend = () => {
-      if (typeof reader.result === 'string') {
-        resolve(reader.result);
-      } else {
-        reject(new Error('Failed to encode blob as data URL'));
-      }
-    };
-    reader.onerror = () => reject(reader.error ?? new Error('FileReader error'));
+    reader.onload = () => resolve(String(reader.result));
+    reader.onerror = () => reject(reader.error ?? new Error('Failed to read blob'));
     reader.readAsDataURL(blob);
   });
 }
 
-function dataUrlToBlob(dataUrl: string, mimeType: string): Blob {
-  const parts = dataUrl.split(',');
-  if (parts.length < 2) {
-    throw new Error('Invalid photo data URL in backup');
+async function dataUrlToBlob(dataUrl: string, fallbackMime: string): Promise<Blob> {
+  const commaIndex = dataUrl.indexOf(',');
+  if (commaIndex === -1) {
+    return new Blob([], {type: fallbackMime});
   }
-  const binary = atob(parts[1]);
+  const header = dataUrl.slice(0, commaIndex);
+  const base64 = dataUrl.slice(commaIndex + 1);
+  const mimeMatch = header.match(/data:([^;]+);base64/);
+  const mimeType = mimeMatch?.[1] || fallbackMime;
+  const binary = atob(base64);
   const bytes = new Uint8Array(binary.length);
-  for (let i = 0; i < binary.length; i++) {
+  for (let i = 0; i < binary.length; i += 1) {
     bytes[i] = binary.charCodeAt(i);
   }
-  return new Blob([bytes], {type: mimeType || 'application/octet-stream'});
+  return new Blob([bytes], {type: mimeType});
 }
 
-export async function exportCodexBackup(
-  db: CodexDatabase = codexDb,
-): Promise<CodexBackupEnvelope> {
+export async function exportBackupEnvelope(): Promise<BackupEnvelope> {
   const [
     secretStates,
     counterStates,
     mysteryEntries,
-    rawPhotos,
+    mysteryPhotosRaw,
     trophyStates,
     quizProgress,
     preferences,
+    customPins,
   ] = await Promise.all([
-    db.secretStates.toArray(),
-    db.counterStates.toArray(),
-    db.mysteryEntries.toArray(),
-    db.mysteryPhotos.toArray(),
-    db.trophyStates.toArray(),
-    db.quizProgress.toArray(),
-    db.preferences.toArray(),
+    codexDb.secretStates.toArray(),
+    codexDb.counterStates.toArray(),
+    codexDb.mysteryEntries.toArray(),
+    codexDb.mysteryPhotos.toArray(),
+    codexDb.trophyStates.toArray(),
+    codexDb.quizProgress.toArray(),
+    codexDb.preferences.toArray(),
+    codexDb.customPins.toArray(),
   ]);
 
   const mysteryPhotos: SerializedMysteryPhoto[] = await Promise.all(
-    rawPhotos.map(async (photo) => ({
+    mysteryPhotosRaw.map(async (photo) => ({
       id: photo.id,
       mysteryId: photo.mysteryId,
       dataUrl: await blobToDataUrl(photo.blob),
@@ -63,8 +61,8 @@ export async function exportCodexBackup(
 
   return {
     schemaVersion: 1,
-    app: 'gta-vi-codex',
     exportedAt: new Date().toISOString(),
+    app: 'gta-vi-codex',
     data: {
       secretStates,
       counterStates,
@@ -73,82 +71,77 @@ export async function exportCodexBackup(
       trophyStates,
       quizProgress,
       preferences,
+      customPins,
     },
   };
 }
 
-export function validateBackupEnvelope(input: unknown): input is CodexBackupEnvelope {
+export function validateBackupEnvelope(input: unknown): input is BackupEnvelope {
   if (!input || typeof input !== 'object') return false;
-  const candidate = input as Partial<CodexBackupEnvelope>;
-  if (candidate.schemaVersion !== 1 || candidate.app !== 'gta-vi-codex') return false;
-  if (!candidate.data || typeof candidate.data !== 'object') return false;
-  const d = candidate.data;
+  const obj = input as Partial<BackupEnvelope>;
+  if (obj.schemaVersion !== 1 || obj.app !== 'gta-vi-codex' || !obj.data) return false;
+  const {data} = obj;
   return (
-    Array.isArray(d.secretStates) &&
-    Array.isArray(d.counterStates) &&
-    Array.isArray(d.mysteryEntries) &&
-    Array.isArray(d.mysteryPhotos) &&
-    Array.isArray(d.trophyStates) &&
-    Array.isArray(d.quizProgress) &&
-    Array.isArray(d.preferences)
+    Array.isArray(data.secretStates) &&
+    Array.isArray(data.counterStates) &&
+    Array.isArray(data.mysteryEntries) &&
+    Array.isArray(data.mysteryPhotos) &&
+    Array.isArray(data.trophyStates) &&
+    Array.isArray(data.quizProgress) &&
+    Array.isArray(data.preferences)
   );
 }
 
-export async function importCodexBackup(
-  rawInput: unknown,
-  db: CodexDatabase = codexDb,
-): Promise<{restoredCount: number}> {
-  if (!validateBackupEnvelope(rawInput)) {
-    throw new Error('INVALID_BACKUP_FORMAT');
+export async function importBackupEnvelope(envelope: BackupEnvelope): Promise<void> {
+  if (!validateBackupEnvelope(envelope)) {
+    throw new Error('Invalid GTA VI Codex backup schema');
   }
-  const {data} = rawInput;
-  const photos: MysteryPhoto[] = data.mysteryPhotos.map((p) => ({
-    id: p.id,
-    mysteryId: p.mysteryId,
-    blob: dataUrlToBlob(p.dataUrl, p.mimeType),
-    mimeType: p.mimeType,
-    caption: p.caption,
-    createdAt: p.createdAt,
-  }));
 
-  await db.transaction(
+  const photos: MysteryPhotoRecord[] = await Promise.all(
+    envelope.data.mysteryPhotos.map(async (item) => ({
+      id: item.id,
+      mysteryId: item.mysteryId,
+      blob: await dataUrlToBlob(item.dataUrl, item.mimeType || 'image/jpeg'),
+      mimeType: item.mimeType || 'image/jpeg',
+      caption: item.caption || '',
+      createdAt: item.createdAt,
+    })),
+  );
+
+  await codexDb.transaction(
     'rw',
     [
-      db.secretStates,
-      db.counterStates,
-      db.mysteryEntries,
-      db.mysteryPhotos,
-      db.trophyStates,
-      db.quizProgress,
-      db.preferences,
+      codexDb.secretStates,
+      codexDb.counterStates,
+      codexDb.mysteryEntries,
+      codexDb.mysteryPhotos,
+      codexDb.trophyStates,
+      codexDb.quizProgress,
+      codexDb.preferences,
+      codexDb.customPins,
     ],
     async () => {
       await Promise.all([
-        db.secretStates.clear(),
-        db.counterStates.clear(),
-        db.mysteryEntries.clear(),
-        db.mysteryPhotos.clear(),
-        db.trophyStates.clear(),
-        db.quizProgress.clear(),
-        db.preferences.clear(),
+        codexDb.secretStates.clear(),
+        codexDb.counterStates.clear(),
+        codexDb.mysteryEntries.clear(),
+        codexDb.mysteryPhotos.clear(),
+        codexDb.trophyStates.clear(),
+        codexDb.quizProgress.clear(),
+        codexDb.preferences.clear(),
+        codexDb.customPins.clear(),
       ]);
-      if (data.secretStates.length) await db.secretStates.bulkPut(data.secretStates);
-      if (data.counterStates.length) await db.counterStates.bulkPut(data.counterStates);
-      if (data.mysteryEntries.length) await db.mysteryEntries.bulkPut(data.mysteryEntries);
-      if (photos.length) await db.mysteryPhotos.bulkPut(photos);
-      if (data.trophyStates.length) await db.trophyStates.bulkPut(data.trophyStates);
-      if (data.quizProgress.length) await db.quizProgress.bulkPut(data.quizProgress);
-      if (data.preferences.length) await db.preferences.bulkPut(data.preferences);
+
+      await Promise.all([
+        codexDb.secretStates.bulkPut(envelope.data.secretStates),
+        codexDb.counterStates.bulkPut(envelope.data.counterStates),
+        codexDb.mysteryEntries.bulkPut(envelope.data.mysteryEntries),
+        codexDb.mysteryPhotos.bulkPut(photos),
+        codexDb.trophyStates.bulkPut(envelope.data.trophyStates),
+        codexDb.quizProgress.bulkPut(envelope.data.quizProgress),
+        codexDb.preferences.bulkPut(envelope.data.preferences),
+        codexDb.customPins.bulkPut(envelope.data.customPins ?? []),
+      ]);
     },
   );
-
-  const restoredCount =
-    data.secretStates.length +
-    data.counterStates.length +
-    data.mysteryEntries.length +
-    photos.length +
-    data.trophyStates.length +
-    data.quizProgress.length;
-
-  return {restoredCount};
 }

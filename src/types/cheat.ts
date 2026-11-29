@@ -21,19 +21,17 @@ export type CheatCategory =
   | 'world_weather'
   | 'wanted_money';
 
-export interface CheatUnlock {
-  text: LocalizedText | null;
-  counterId?: string;
-  threshold?: number;
-}
-
 export interface Cheat {
   id: string;
   name: LocalizedText;
   effect: LocalizedText;
   category: CheatCategory;
   input: Direction[] | null;
-  unlock: CheatUnlock;
+  unlock: {
+    text: LocalizedText | null;
+    counterId?: string;
+    threshold?: number;
+  };
   storyLocked: boolean;
   disablesSaving: boolean;
   sources: SourceRef[];

@@ -1,0 +1,204 @@
+[
+  {
+    "id": "trophy-leonida-legend",
+    "name": {
+      "hr": "Legenda Leonide",
+      "en": "Legend of Leonida"
+    },
+    "description": {
+      "hr": "Otključaj sve ostale trofeje u igri Grand Theft Auto VI.",
+      "en": "Unlock all other trophies in Grand Theft Auto VI."
+    },
+    "grade": "platinum",
+    "hidden": false,
+    "spoilerLevel": 0,
+    "sources": [
+      { "name": "PSNProfiles", "url": "https://psnprofiles.com/", "retrievedAt": "2026-11-29" }
+    ],
+    "confidence": "high"
+  },
+  {
+    "id": "trophy-truth-is-out-there",
+    "name": {
+      "hr": "Istina je tamo negdje",
+      "en": "The Truth Is Out There"
+    },
+    "description": {
+      "hr": "Doživi noćnu NLO otmicu sjeveroistočno od Port Gellhorna nakon 02:00.",
+      "en": "Experience the late-night UFO abduction encounter outside Port Gellhorn after 02:00 AM."
+    },
+    "grade": "silver",
+    "hidden": true,
+    "spoilerLevel": 2,
+    "linkedSecretId": "secret-ufo-gellhorn",
+    "guideNote": {
+      "hr": "Potraži napušteni auto koji bljeska svjetlima nakon 02:00 i prati tragove u šumu.",
+      "en": "Locate the flashing abandoned car after 02:00 AM and follow the trail into the woods."
+    },
+    "sources": [
+      { "name": "JeanRopke GTAVIMap", "url": "https://jeanropke.github.io/GTAVIMap/", "retrievedAt": "2026-11-29" }
+    ],
+    "confidence": "high"
+  },
+  {
+    "id": "trophy-swamp-stalker",
+    "name": {
+      "hr": "Tragač iz Grassriversa",
+      "en": "Swamp Stalker"
+    },
+    "description": {
+      "hr": "Uspješno prati Skunk Apea do drvenih totema i započni Kirkovu misiju.",
+      "en": "Track the Skunk Ape to the spore-covered effigies and unlock Kirk's stranger strand."
+    },
+    "grade": "bronze",
+    "hidden": true,
+    "spoilerLevel": 1,
+    "linkedSecretId": "secret-skunk-ape",
+    "guideNote": {
+      "hr": "Posjeti Cottonmouth Lake noću i ne prilazi prebrzo dok ne ostavi tragove.",
+      "en": "Visit Cottonmouth Lake at night and tail carefully without spooking the creature."
+    },
+    "sources": [
+      { "name": "GTABase", "url": "https://www.gtabase.com/gta-6/map", "retrievedAt": "2026-11-29" }
+    ],
+    "confidence": "high"
+  },
+  {
+    "id": "trophy-obsess-bunker",
+    "name": {
+      "hr": "Duboko pod zemljom",
+      "en": "Deep State Clearance"
+    },
+    "description": {
+      "hr": "Otključaj vanjsku komoru predsjedničkog bunkera u Grassriversu kodom 085355.",
+      "en": "Open the outer Presidential Bunker chamber in Grassrivers using keypad code 085355."
+    },
+    "grade": "silver",
+    "hidden": true,
+    "spoilerLevel": 1,
+    "linkedSecretId": "secret-grassrivers-bunker",
+    "guideNote": {
+      "hr": "Kod OBSESS (085355) unosi se na skrivenu tipkovnicu na drvetu kod Big Pinea.",
+      "en": "Enter OBSESS (085355) on the hidden tree-mounted keypad near Big Pine."
+    },
+    "sources": [
+      { "name": "Beebom", "url": "https://beebom.com/", "retrievedAt": "2026-11-29" }
+    ],
+    "confidence": "medium"
+  },
+  {
+    "id": "trophy-egg-drop",
+    "name": {
+      "hr": "Krhki teret s tornja",
+      "en": "Top-Down Omelette"
+    },
+    "description": {
+      "hr": "Popni se na najviši TV toranj južno od Vice Cityja i baci uskršnje jaje punim zamahom.",
+      "en": "Climb the tallest TV radio tower south of Vice City and hurl an Easter egg at full power."
+    },
+    "grade": "bronze",
+    "hidden": true,
+    "spoilerLevel": 1,
+    "linkedSecretId": "secret-tv-tower-nest",
+    "guideNote": {
+      "hr": "Uspon ljestvama traje oko 6–7 minuta; pripremi se za padobranski skok nakon animacije.",
+      "en": "The ladder climb takes 6–7 minutes; equip a parachute before triggering the summit cutscene."
+    },
+    "sources": [
+      { "name": "GTABase", "url": "https://www.gtabase.com/gta-6/map", "retrievedAt": "2026-11-29" }
+    ],
+    "confidence": "high"
+  },
+  {
+    "id": "trophy-airtime-king",
+    "name": {
+      "hr": "Kralj zraka Leonide",
+      "en": "Leonida Airtime"
+    },
+    "description": {
+      "hr": "Uspješno sleti svih 155 kaskaderskih skokova diljem države Leonida.",
+      "en": "Successfully land all 155 Stunt Jumps across the state of Leonida."
+    },
+    "grade": "gold",
+    "hidden": false,
+    "spoilerLevel": 0,
+    "sources": [
+      { "name": "JeanRopke GTAVIMap", "url": "https://jeanropke.github.io/GTAVIMap/", "retrievedAt": "2026-11-29" }
+    ],
+    "confidence": "high"
+  },
+  {
+    "id": "trophy-star-hunter",
+    "name": {
+      "hr": "Zvjezdana prašina s Kalage",
+      "en": "Kalaga Stardust"
+    },
+    "description": {
+      "hr": "Pronađi i prodaj komad meteorita iz Nacionalnog parka Mount Kalaga.",
+      "en": "Recover and fence the Meteorite Chunk from Mount Kalaga National Park."
+    },
+    "grade": "bronze",
+    "hidden": false,
+    "spoilerLevel": 0,
+    "linkedSecretId": "secret-kalaga-meteorite",
+    "sources": [
+      { "name": "MMOCulture", "url": "https://mmoculture.com/", "retrievedAt": "2026-11-29" }
+    ],
+    "confidence": "medium"
+  },
+  {
+    "id": "trophy-vice-100",
+    "name": {
+      "hr": "Sto posto sunca i zločina",
+      "en": "100% Vice & Sun"
+    },
+    "description": {
+      "hr": "Ostvari 100% dovršenosti priče, stranaca, skokova i kolekcionarskih ciljeva.",
+      "en": "Achieve 100% game completion across story, strangers, stunt jumps, and collectibles."
+    },
+    "grade": "gold",
+    "hidden": false,
+    "spoilerLevel": 1,
+    "sources": [
+      { "name": "GTABase", "url": "https://www.gtabase.com/gta-6/trophies", "retrievedAt": "2026-11-29" }
+    ],
+    "confidence": "high"
+  },
+  {
+    "id": "trophy-pawn-spree",
+    "name": {
+      "hr": "Brza ruka u zalagaonici",
+      "en": "Smash & Cash"
+    },
+    "description": {
+      "hr": "Odradi 15 pljački zalagaonica diljem Vice Cityja i Port Gellhorna bez uhićenja.",
+      "en": "Complete 15 pawn shop smash-and-grab runs across Vice City and Port Gellhorn without getting busted."
+    },
+    "grade": "silver",
+    "hidden": false,
+    "spoilerLevel": 0,
+    "sources": [
+      { "name": "IGN", "url": "https://www.ign.com/", "retrievedAt": "2026-11-29" }
+    ],
+    "confidence": "medium"
+  },
+  {
+    "id": "trophy-manifest-echoes",
+    "name": {
+      "hr": "Odjeci iz 1982.",
+      "en": "Echoes of 1982"
+    },
+    "description": {
+      "hr": "Posjeti kip konja u Manifest Canyonu i dešifriraj vibracijski signal.",
+      "en": "Visit the Manifest Canyon horse statue and record its controller pulse pattern."
+    },
+    "grade": "bronze",
+    "hidden": true,
+    "spoilerLevel": 1,
+    "linkedSecretId": "secret-manifest-horse-statue",
+    "sources": [
+      { "name": "Red Bull Gaming", "url": "https://www.redbull.com/", "retrievedAt": "2026-11-29" }
+    ],
+    "confidence": "medium"
+  }
+]

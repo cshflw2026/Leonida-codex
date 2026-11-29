@@ -1,96 +1,129 @@
 import {create} from 'zustand';
-import {getPreference, setPreference} from '@/src/db/codexDb';
-import i18n from '@/src/i18n';
-import type {
-  AppLanguage,
-  LeonidaRegion,
-  MainTab,
-  MoreSubTab,
-  SecretCategory,
-  SecretStatus,
-} from '@/src/types';
+import type {CollectibleSubtype} from '../data/codexData';
+import type {LeonidaRegion, SecretCategory} from '../types/secret';
+import {codexDb} from '../db/codexDb';
+import i18n from '../i18n';
 
-interface CodexStoreState {
-  initialized: boolean;
-  language: AppLanguage;
-  activeTab: MainTab;
-  activeMoreSubTab: MoreSubTab;
-  spoilerGuardEnabled: boolean;
-  revealedIds: Record<string, boolean>;
-  storyCompleted: boolean;
+export type MainTab = 'atlas' | 'cheats' | 'mysteries' | 'more';
+export type MoreSubTab = 'planner' | 'trophies' | 'daily' | 'settings';
+export type FoundFilter = 'all' | 'unfound' | 'found' | 'favorites';
 
-  // Atlas & Map Filter State
-  searchQuery: string;
-  selectedCategories: SecretCategory[];
-  selectedRegions: LeonidaRegion[];
-  selectedStatuses: SecretStatus[];
-  nightOnlyFilter: boolean;
-  hideFoundFilter: boolean;
-  activeSecretId: string | null;
-
-  hydrate: () => Promise<void>;
-  setLanguage: (lang: AppLanguage) => Promise<void>;
-  setActiveTab: (tab: MainTab) => void;
-  setActiveMoreSubTab: (sub: MoreSubTab) => void;
-  setSpoilerGuardEnabled: (enabled: boolean) => Promise<void>;
-  revealItem: (id: string) => void;
-  setStoryCompleted: (completed: boolean) => Promise<void>;
-  setSearchQuery: (q: string) => void;
-  toggleCategory: (cat: SecretCategory) => void;
-  toggleRegion: (region: LeonidaRegion) => void;
-  toggleStatus: (status: SecretStatus) => void;
-  setNightOnlyFilter: (val: boolean) => void;
-  setHideFoundFilter: (val: boolean) => void;
-  resetMapFilters: () => void;
-  setActiveSecretId: (id: string | null) => void;
+export interface MapJumpTarget {
+  x: number;
+  y: number;
+  zoom: number;
+  ts: number;
 }
 
-export const useCodexStore = create<CodexStoreState>((set) => ({
-  initialized: false,
-  language: 'hr',
-  activeTab: 'atlas',
-  activeMoreSubTab: 'planner',
-  spoilerGuardEnabled: true,
-  revealedIds: {},
-  storyCompleted: false,
+interface CodexState {
+  activeTab: MainTab;
+  moreSubTab: MoreSubTab;
+  language: 'hr' | 'en';
+  spoilerGuardEnabled: boolean;
+  storyCompleted: boolean;
+  revealedIds: Record<string, boolean>;
 
+  // Atlas filters & map state
+  atlasViewMode: 'map' | 'list';
+  searchQuery: string;
+  selectedCategories: SecretCategory[];
+  collectibleSubtype: CollectibleSubtype;
+  selectedRegions: LeonidaRegion[];
+  nightOnlyFilter: boolean;
+  foundFilter: FoundFilter;
+  showRegionLabels: boolean;
+  filtersOpen: boolean;
+  selectedSecretId: string | null;
+
+  // Interactive map extras
+  mapJumpTarget: MapJumpTarget | null;
+  plannerRouteIds: string[];
+  newPinDraftCoords: {x: number; y: number} | null;
+  selectedCustomPinId: string | null;
+
+  // Actions
+  setActiveTab: (tab: MainTab) => void;
+  setMoreSubTab: (sub: MoreSubTab) => void;
+  setLanguage: (lang: 'hr' | 'en') => void;
+  setSpoilerGuardEnabled: (enabled: boolean) => void;
+  setStoryCompleted: (completed: boolean) => void;
+  revealItem: (id: string) => void;
+  setAtlasViewMode: (mode: 'map' | 'list') => void;
+  setSearchQuery: (query: string) => void;
+  toggleCategory: (cat: SecretCategory) => void;
+  setCategories: (cats: SecretCategory[]) => void;
+  setCollectibleSubtype: (sub: CollectibleSubtype) => void;
+  toggleRegion: (reg: LeonidaRegion) => void;
+  setNightOnlyFilter: (val: boolean) => void;
+  setFoundFilter: (val: FoundFilter) => void;
+  setShowRegionLabels: (val: boolean) => void;
+  setFiltersOpen: (open: boolean) => void;
+  setSelectedSecretId: (id: string | null) => void;
+  triggerMapJump: (x: number, y: number, zoom: number) => void;
+  resetMapView: () => void;
+  setPlannerRouteIds: (ids: string[]) => void;
+  setNewPinDraftCoords: (coords: {x: number; y: number} | null) => void;
+  setSelectedCustomPinId: (id: string | null) => void;
+  resetAtlasFilters: () => void;
+  hydratePreferences: () => Promise<void>;
+}
+
+export const ALL_CATEGORIES: SecretCategory[] = [
+  'easter_egg',
+  'ufo_supernatural',
+  'unsolved_mystery',
+  'collectible',
+  'quest_stranger',
+  'landmark_poi',
+  'pawn_smash_grab',
+  'safehouse',
+  'stunt_jump',
+  'shop_service',
+  'vehicle_spawn',
+];
+
+export const useCodexStore = create<CodexState>((set, get) => ({
+  activeTab: 'atlas',
+  moreSubTab: 'planner',
+  language: 'hr',
+  spoilerGuardEnabled: true,
+  storyCompleted: false,
+  revealedIds: {},
+
+  atlasViewMode: 'map',
   searchQuery: '',
   selectedCategories: [],
+  collectibleSubtype: 'all',
   selectedRegions: [],
-  selectedStatuses: [],
   nightOnlyFilter: false,
-  hideFoundFilter: false,
-  activeSecretId: null,
+  foundFilter: 'all',
+  showRegionLabels: true,
+  filtersOpen: false,
+  selectedSecretId: null,
 
-  hydrate: async () => {
-    const [language, spoilerGuardEnabled, storyCompleted] = await Promise.all([
-      getPreference<AppLanguage>('language', 'hr'),
-      getPreference<boolean>('spoilerGuardEnabled', true),
-      getPreference<boolean>('storyCompleted', false),
-    ]);
-    await i18n.changeLanguage(language);
-    document.documentElement.lang = language;
-    set({
-      initialized: true,
-      language,
-      spoilerGuardEnabled,
-      storyCompleted,
-    });
-  },
+  mapJumpTarget: null,
+  plannerRouteIds: [],
+  newPinDraftCoords: null,
+  selectedCustomPinId: null,
 
-  setLanguage: async (language) => {
-    await setPreference('language', language);
-    await i18n.changeLanguage(language);
+  setActiveTab: (activeTab) => set({activeTab}),
+  setMoreSubTab: (moreSubTab) => set({moreSubTab}),
+
+  setLanguage: (language) => {
+    void i18n.changeLanguage(language);
     document.documentElement.lang = language;
+    void codexDb.preferences.put({key: 'language', value: language});
     set({language});
   },
 
-  setActiveTab: (activeTab) => set({activeTab}),
-  setActiveMoreSubTab: (activeMoreSubTab) => set({activeMoreSubTab}),
-
-  setSpoilerGuardEnabled: async (spoilerGuardEnabled) => {
-    await setPreference('spoilerGuardEnabled', spoilerGuardEnabled);
+  setSpoilerGuardEnabled: (spoilerGuardEnabled) => {
+    void codexDb.preferences.put({key: 'spoilerGuardEnabled', value: spoilerGuardEnabled});
     set({spoilerGuardEnabled});
+  },
+
+  setStoryCompleted: (storyCompleted) => {
+    void codexDb.preferences.put({key: 'storyCompleted', value: storyCompleted});
+    set({storyCompleted});
   },
 
   revealItem: (id) =>
@@ -98,44 +131,69 @@ export const useCodexStore = create<CodexStoreState>((set) => ({
       revealedIds: {...state.revealedIds, [id]: true},
     })),
 
-  setStoryCompleted: async (storyCompleted) => {
-    await setPreference('storyCompleted', storyCompleted);
-    set({storyCompleted});
-  },
-
+  setAtlasViewMode: (atlasViewMode) => set({atlasViewMode}),
   setSearchQuery: (searchQuery) => set({searchQuery}),
 
-  toggleCategory: (cat) =>
-    set((state) => ({
-      selectedCategories: state.selectedCategories.includes(cat)
-        ? state.selectedCategories.filter((c) => c !== cat)
-        : [...state.selectedCategories, cat],
-    })),
+  toggleCategory: (cat) => {
+    const current = get().selectedCategories;
+    const exists = current.includes(cat);
+    set({
+      selectedCategories: exists ? current.filter((c) => c !== cat) : [...current, cat],
+    });
+  },
 
-  toggleRegion: (region) =>
-    set((state) => ({
-      selectedRegions: state.selectedRegions.includes(region)
-        ? state.selectedRegions.filter((r) => r !== region)
-        : [...state.selectedRegions, region],
-    })),
+  setCategories: (selectedCategories) => set({selectedCategories}),
+  setCollectibleSubtype: (collectibleSubtype) => set({collectibleSubtype}),
 
-  toggleStatus: (status) =>
-    set((state) => ({
-      selectedStatuses: state.selectedStatuses.includes(status)
-        ? state.selectedStatuses.filter((s) => s !== status)
-        : [...state.selectedStatuses, status],
-    })),
+  toggleRegion: (reg) => {
+    const current = get().selectedRegions;
+    const exists = current.includes(reg);
+    set({
+      selectedRegions: exists ? current.filter((r) => r !== reg) : [...current, reg],
+    });
+  },
 
   setNightOnlyFilter: (nightOnlyFilter) => set({nightOnlyFilter}),
-  setHideFoundFilter: (hideFoundFilter) => set({hideFoundFilter}),
-  resetMapFilters: () =>
+  setFoundFilter: (foundFilter) => set({foundFilter}),
+  setShowRegionLabels: (showRegionLabels) => set({showRegionLabels}),
+  setFiltersOpen: (filtersOpen) => set({filtersOpen}),
+  setSelectedSecretId: (selectedSecretId) => set({selectedSecretId}),
+
+  triggerMapJump: (x, y, zoom) =>
+    set({mapJumpTarget: {x, y, zoom, ts: Date.now()}}),
+
+  resetMapView: () =>
+    set({mapJumpTarget: {x: 8192, y: 8192, zoom: 2, ts: Date.now()}}),
+
+  setPlannerRouteIds: (plannerRouteIds) => set({plannerRouteIds}),
+  setNewPinDraftCoords: (newPinDraftCoords) => set({newPinDraftCoords}),
+  setSelectedCustomPinId: (selectedCustomPinId) => set({selectedCustomPinId}),
+
+  resetAtlasFilters: () =>
     set({
       searchQuery: '',
       selectedCategories: [],
+      collectibleSubtype: 'all',
       selectedRegions: [],
-      selectedStatuses: [],
       nightOnlyFilter: false,
-      hideFoundFilter: false,
+      foundFilter: 'all',
     }),
-  setActiveSecretId: (activeSecretId) => set({activeSecretId}),
+
+  hydratePreferences: async () => {
+    const prefs = await codexDb.preferences.toArray();
+    const map = new Map(prefs.map((p) => [p.key, p.value]));
+    const lang = map.get('language');
+    const spoiler = map.get('spoilerGuardEnabled');
+    const story = map.get('storyCompleted');
+
+    const resolvedLang = lang === 'en' ? 'en' : 'hr';
+    void i18n.changeLanguage(resolvedLang);
+    document.documentElement.lang = resolvedLang;
+
+    set({
+      language: resolvedLang,
+      spoilerGuardEnabled: typeof spoiler === 'boolean' ? spoiler : true,
+      storyCompleted: typeof story === 'boolean' ? story : false,
+    });
+  },
 }));

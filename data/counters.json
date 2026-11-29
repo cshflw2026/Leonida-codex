@@ -1,0 +1,136 @@
+[
+  {
+    "id": "counter-stunt-jumps",
+    "name": {
+      "hr": "Kaskaderski skokovi",
+      "en": "Stunt Jumps"
+    },
+    "description": {
+      "hr": "Službeni skokovi diljem Leonide koji otključavaju šifre za vozila i skokove.",
+      "en": "Official Stunt Jumps across Leonida unlocking vehicle and physics cheats."
+    },
+    "category": "stunt",
+    "target": 155,
+    "linkedCheatIds": ["cheat-slidey-cars", "cheat-super-jump", "cheat-spawn-cheetah-classic"],
+    "linkedCategory": "stunt_jump"
+  },
+  {
+    "id": "counter-flamingos",
+    "name": {
+      "hr": "Ružičasti flamingosi",
+      "en": "Pink Flamingos"
+    },
+    "description": {
+      "hr": "Skriveni kolekcionarski flamingosi u Leonida Keys i močvarama.",
+      "en": "Hidden collectible flamingos across the Leonida Keys and wetlands."
+    },
+    "category": "collectible",
+    "target": 50,
+    "linkedCheatIds": ["cheat-fast-swim"],
+    "region": "leonida_keys",
+    "linkedCategory": "collectible"
+  },
+  {
+    "id": "counter-shooting-gold",
+    "name": {
+      "hr": "Zlatne medalje na streljani",
+      "en": "Shooting Range Gold Medals"
+    },
+    "description": {
+      "hr": "Izazovi preciznosti u oružarnicama Vice Cityja i Port Gellhorna.",
+      "en": "Precision challenges at Vice City and Port Gellhorn Ammu-Nation ranges."
+    },
+    "category": "combat",
+    "target": 15,
+    "linkedCheatIds": ["cheat-slow-motion-aim", "cheat-all-weapons"]
+  },
+  {
+    "id": "counter-workouts",
+    "name": {
+      "hr": "Treninzi snage i trčanja",
+      "en": "Beach & Gym Workouts"
+    },
+    "description": {
+      "hr": "Serije utega i boksa na Ocean Beachu i zatvorskim dvorištima.",
+      "en": "Strength and boxing sets at Ocean Beach outdoor gyms and training rings."
+    },
+    "category": "fitness",
+    "target": 20,
+    "linkedCheatIds": ["cheat-fast-run", "cheat-explosive-melee"],
+    "region": "vice_city"
+  },
+  {
+    "id": "counter-pawn-raids",
+    "name": {
+      "hr": "Pljačke zalagaonica (Smash & Grab)",
+      "en": "Pawn Smash & Grabs"
+    },
+    "description": {
+      "hr": "Brze pljačke i ciljevi u zalagaonicama diljem države.",
+      "en": "Fast pawn shop smash-and-grab encounters mapped across Leonida."
+    },
+    "category": "combat",
+    "target": 30,
+    "linkedCheatIds": ["cheat-explosive-ammo"],
+    "linkedCategory": "pawn_smash_grab"
+  },
+  {
+    "id": "counter-substations",
+    "name": {
+      "hr": "Trafostanice i šifre mreže",
+      "en": "Power Substations Inspected"
+    },
+    "description": {
+      "hr": "Energetska čvorišta povezana s Vice City 2002 portal teorijom i vremenom.",
+      "en": "Electrical substations linked to the 2002 Vice City cipher & weather systems."
+    },
+    "category": "exploration",
+    "target": 12,
+    "linkedCheatIds": ["cheat-change-weather"]
+  },
+  {
+    "id": "counter-waink-signs",
+    "name": {
+      "hr": "WAiNK skulpture i znakovi",
+      "en": "WAiNK Signs & Plaques"
+    },
+    "description": {
+      "hr": "Zagonetni WAiNK spomenici uključujući kip konja u Manifest Canyonu.",
+      "en": "Enigmatic WAiNK monuments including the Manifest Canyon horse statue."
+    },
+    "category": "exploration",
+    "target": 10,
+    "linkedCheatIds": ["cheat-moon-gravity"]
+  },
+  {
+    "id": "counter-sighting-flyers",
+    "name": {
+      "hr": "Leci o viđenjima u Grassriversu",
+      "en": "Grassrivers Sighting Flyers"
+    },
+    "description": {
+      "hr": "Rastrgani posteri o Skunk Apecu i nestalim izviđačima u močvari.",
+      "en": "Torn flyers detailing Skunk Ape sightings and missing swamp scouts."
+    },
+    "category": "collectible",
+    "target": 10,
+    "linkedCheatIds": ["cheat-spawn-airboat"],
+    "region": "grassrivers"
+  },
+  {
+    "id": "counter-collectibles",
+    "name": {
+      "hr": "Kolekcionarski predmeti u Vice-Daleu",
+      "en": "Vice-Dale Collectibles"
+    },
+    "description": {
+      "hr": "Sveukupni kolekcionarski predmeti pronađeni u širem Vice-Dale okrugu.",
+      "en": "Total collectibles recovered across Vice-Dale County."
+    },
+    "category": "collectible",
+    "target": 50,
+    "linkedCheatIds": ["cheat-skyfall"],
+    "region": "vice_dale_county",
+    "linkedCategory": "collectible"
+  }
+]

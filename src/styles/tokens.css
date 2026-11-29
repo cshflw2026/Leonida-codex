@@ -1,97 +1,116 @@
+@import "tailwindcss";
+
 :root {
-  /* Core Neon Sunset Palette */
-  --bg-void: #0b0614;
-  --bg-surface: #140b24;
-  --bg-elevated: #1c1033;
-  --bg-glass: rgba(20, 11, 36, 0.84);
-  --border-subtle: rgba(247, 243, 255, 0.1);
-  --border-strong: rgba(247, 243, 255, 0.2);
+  --bg-void: #0B0614;
+  --bg-surface: #140B24;
+  --bg-elevated: #1D1133;
+  --border-subtle: rgba(247, 243, 255, 0.11);
+  --border-glow: rgba(255, 46, 136, 0.4);
+  --text-primary: #F7F3FF;
+  --text-secondary: #B9AECB;
+  --text-muted: #84779C;
+  --accent-pink: #FF2E88;
+  --accent-orange: #FF8A3D;
+  --accent-violet: #7B2FF7;
+  --accent-teal: #19D3C5;
+  --accent-yellow: #FFD166;
+  --ocean-blue: #569BB4;
+}
 
-  /* Brand & Semantic Accents */
-  --accent-pink: #ff2e88;
-  --accent-orange: #ff8a3d;
-  --accent-violet: #7b2ff7;
-  --accent-teal: #19d3c5;
-  --accent-yellow: #ffd166;
-
-  /* Text Tokens (WCAG AA compliant on #0B0614 & #140B24) */
-  --text-primary: #f7f3ff;
-  --text-secondary: #c4b5df;
-  --text-muted: #9382b3;
-
-  /* Typography */
-  --font-display: 'Barlow Condensed', sans-serif;
-  --font-body: 'Inter', system-ui, sans-serif;
-  --font-mono: 'JetBrains Mono', ui-monospace, monospace;
-
-  /* Spacing & Radii */
-  --radius-card: 16px;
-  --radius-sheet: 24px;
-  --touch-min: 48px;
-
-  /* Safe-area insets (Android/iOS notch & gesture bar) */
-  --safe-top: env(safe-area-inset-top, 0px);
-  --safe-bottom: env(safe-area-inset-bottom, 0px);
-  --safe-left: env(safe-area-inset-left, 0px);
-  --safe-right: env(safe-area-inset-right, 0px);
+@layer base {
+  html,
+  body,
+  #root {
+    height: 100%;
+    background-color: var(--bg-void);
+    color: var(--text-primary);
+    font-family: 'Inter', system-ui, -apple-system, sans-serif;
+    overscroll-behavior-y: none;
+  }
 }
 
 .font-display {
-  font-family: var(--font-display);
-  letter-spacing: 0.015em;
-}
-
-.font-body {
-  font-family: var(--font-body);
+  font-family: 'Barlow Condensed', system-ui, sans-serif;
 }
 
 .font-mono-code {
-  font-family: var(--font-mono);
-  font-variant-numeric: tabular-nums;
+  font-family: 'JetBrains Mono', ui-monospace, monospace;
+}
+
+.safe-top {
+  padding-top: env(safe-area-inset-top, 0px);
+}
+
+.safe-bottom {
+  padding-bottom: env(safe-area-inset-bottom, 0px);
 }
 
 .sunset-gradient {
-  background: linear-gradient(135deg, var(--accent-pink) 0%, var(--accent-orange) 100%);
+  background: linear-gradient(135deg, #FF2E88 0%, #FF8A3D 100%);
 }
 
-.sunset-text-gradient {
-  background: linear-gradient(90deg, var(--accent-yellow) 0%, var(--accent-orange) 45%, var(--accent-pink) 100%);
+.sunset-text {
+  background: linear-gradient(135deg, #FFD166 0%, #FF8A3D 45%, #FF2E88 100%);
   -webkit-background-clip: text;
   background-clip: text;
   color: transparent;
 }
 
-.glass-panel {
-  background-color: var(--bg-glass);
-  backdrop-filter: blur(14px);
-  -webkit-backdrop-filter: blur(14px);
-  border: 1px solid var(--border-subtle);
+/* Leaflet overrides for Leonida dark atlas */
+.leaflet-container {
+  background-color: #569BB4 !important;
+  font-family: 'Inter', system-ui, sans-serif !important;
 }
 
-.surface-grain {
-  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='120'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='120' height='120' filter='url(%23n)' opacity='0.035'/%3E%3C/svg%3E");
+.leaflet-control-attribution {
+  display: none !important;
 }
 
-.pb-safe {
-  padding-bottom: max(0.5rem, var(--safe-bottom));
+.leonida-region-label {
+  background: transparent !important;
+  border: none !important;
+  box-shadow: none !important;
+  pointer-events: none !important;
 }
 
-.pt-safe {
-  padding-top: var(--safe-top);
+.leonida-cluster-icon,
+.leonida-pin-icon,
+.leonida-custom-pin-icon,
+.leonida-route-badge {
+  background: transparent !important;
+  border: none !important;
 }
 
-.touch-target {
-  min-height: var(--touch-min);
-  min-width: var(--touch-min);
+@keyframes leonida-pulse {
+  0%, 100% {
+    box-shadow: 0 0 0 0 rgba(255, 209, 102, 0.65), 0 3px 10px rgba(0, 0, 0, 0.55);
+  }
+  50% {
+    box-shadow: 0 0 0 7px rgba(255, 209, 102, 0), 0 3px 10px rgba(0, 0, 0, 0.55);
+  }
+}
+
+.leonida-pin-pulse {
+  animation: leonida-pulse 2s infinite;
 }
 
 @media (prefers-reduced-motion: reduce) {
-  *,
-  *::before,
-  *::after {
-    animation-duration: 0.01ms !important;
-    animation-iteration-count: 1 !important;
-    transition-duration: 0.01ms !important;
-    scroll-behavior: auto !important;
+  .leonida-pin-pulse {
+    animation: none;
   }
+}
+
+/* Custom scrollbar for dark sheets */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+  background: rgba(185, 174, 203, 0.25);
+  border-radius: 9999px;
 }

@@ -1,262 +1,298 @@
+import {useMemo, useState} from 'react';
 import {
   AlertTriangle,
-  Check,
+  CheckCircle2,
   ChevronLeft,
   ChevronRight,
   Clock,
-  Crosshair,
-  ExternalLink,
+  Compass,
   MapPin,
   Star,
 } from 'lucide-react';
-import {useState} from 'react';
 import {useTranslation} from 'react-i18next';
-import {BottomSheet} from '@/src/components/ui/BottomSheet';
-import {SpoilerMask} from '@/src/components/ui/SpoilerMask';
-import {useCodexStore} from '@/src/store/useCodexStore';
-import type {Secret} from '@/src/types';
-import {CATEGORY_VISUALS} from './mapIcons';
+import {BottomSheet} from '../../components/ui/BottomSheet';
+import {SpoilerMask} from '../../components/ui/SpoilerMask';
+import {CATEGORY_META, SECRETS} from '../../data/codexData';
+import {useCodexStore} from '../../store/useCodexStore';
+import type {SecretStateRecord} from '../../types/codex';
+import type {Secret} from '../../types/secret';
+import {isSpoilerMasked} from '../../utils/spoiler';
 
 interface SecretDetailSheetProps {
-  secret: Secret | null;
-  onClose: () => void;
-  found: boolean;
-  favorite: boolean;
-  personalNote: string;
-  onToggleFound: (secretId: string, nextFound: boolean) => void;
-  onToggleFavorite: (secretId: string, nextFav: boolean) => void;
-  onSaveNote: (secretId: string, note: string) => void;
-  onFocusOnMap?: (secret: Secret) => void;
-  currentIndex: number;
-  totalInView: number;
-  onStep: (delta: -1 | 1) => void;
+  filteredSecrets: Secret[];
+  progressMap: Map<string, SecretStateRecord>;
+  onToggleFound: (id: string) => void;
+  onToggleFavorite: (id: string) => void;
+  onSaveNote: (id: string, note: string) => void;
 }
 
 export function SecretDetailSheet({
-  secret,
-  onClose,
-  found,
-  favorite,
-  personalNote,
+  filteredSecrets,
+  progressMap,
   onToggleFound,
   onToggleFavorite,
   onSaveNote,
-  onFocusOnMap,
-  currentIndex,
-  totalInView,
-  onStep,
 }: SecretDetailSheetProps) {
   const {t} = useTranslation();
   const language = useCodexStore((s) => s.language);
-  const [noteDraft, setNoteDraft] = useState(personalNote);
+  const spoilerGuardEnabled = useCodexStore((s) => s.spoilerGuardEnabled);
+  const revealedIds = useCodexStore((s) => s.revealedIds);
+  const selectedSecretId = useCodexStore((s) => s.selectedSecretId);
+  const setSelectedSecretId = useCodexStore((s) => s.setSelectedSecretId);
+
+  const currentIndex = filteredSecrets.findIndex((s) => s.id === selectedSecretId);
+  const secret =
+    currentIndex >= 0
+      ? filteredSecrets[currentIndex]
+      : SECRETS.find((s) => s.id === selectedSecretId);
+  const record = secret ? progressMap.get(secret.id) : undefined;
+
+  const [noteDrafts, setNoteDrafts] = useState<Record<string, string>>({});
+  const noteDraft = secret ? (noteDrafts[secret.id] ?? record?.personalNote ?? '') : '';
+
+  const nearbySecrets = useMemo(() => {
+    if (!secret?.coords) return [];
+    const {x, y} = secret.coords;
+    return SECRETS.filter(
+      (other) =>
+        other.id !== secret.id &&
+        other.coords !== null &&
+        !(progressMap.get(other.id)?.found ?? false),
+    )
+      .map((other) => {
+        const dx = other.coords!.x - x;
+        const dy = other.coords!.y - y;
+        const distMeters = Math.round(Math.hypot(dx, dy) * 1.5);
+        return {secret: other, distMeters};
+      })
+      .sort((a, b) => a.distMeters - b.distMeters)
+      .slice(0, 3);
+  }, [secret, progressMap]);
 
   if (!secret) return null;
 
-  const vis = CATEGORY_VISUALS[secret.category];
-  const title = language === 'hr' ? secret.title.hr : secret.title.en;
-  const categoryLabel = language === 'hr' ? vis.labelHr : vis.labelEn;
-  const summary = language === 'hr' ? secret.summary.hr : secret.summary.en;
-  const reward = secret.reward
-    ? language === 'hr'
-      ? secret.reward.hr
-      : secret.reward.en
-    : t('common.unknown');
-  const timeText = secret.timeWindow
-    ? language === 'hr'
-      ? secret.timeWindow.hr
-      : secret.timeWindow.en
-    : t('common.unknown');
+  const meta = CATEGORY_META[secret.category];
+  const isFound = record?.found ?? false;
+  const isFav = record?.favorite ?? false;
+
+  const stepSecret = (delta: number) => {
+    if (filteredSecrets.length === 0) return;
+    const baseIdx = currentIndex >= 0 ? currentIndex : 0;
+    const nextIdx =
+      (baseIdx + delta + filteredSecrets.length) % filteredSecrets.length;
+    setSelectedSecretId(filteredSecrets[nextIdx].id);
+  };
 
   return (
     <BottomSheet
       open={Boolean(secret)}
-      onClose={onClose}
-      title={title}
-      subtitle={`${categoryLabel} · ${t(`common.status.${secret.status}`)} · ${t(`common.confidence.${secret.confidence}`)}`}
-      footer={
-        <div className="flex items-center justify-between gap-2">
-          <button
-            type="button"
-            onClick={() => onToggleFavorite(secret.id, !favorite)}
-            aria-pressed={favorite}
-            aria-label={t('atlas.favorite')}
-            className={`touch-target flex items-center justify-center rounded-xl border px-3 ${
-              favorite
-                ? 'border-[#FFD166]/50 bg-[#FFD166]/15 text-[#FFD166]'
-                : 'border-white/10 bg-white/5 text-[#C4B5DF]'
-            }`}
-          >
-            <Star className="h-4 w-4" fill={favorite ? 'currentColor' : 'none'} />
-          </button>
-
-          {onFocusOnMap && secret.coords && (
-            <button
-              type="button"
-              onClick={() => onFocusOnMap(secret)}
-              className="touch-target inline-flex items-center gap-1.5 rounded-xl border border-white/15 bg-white/5 px-3 py-2 text-xs font-semibold text-[#F7F3FF] hover:bg-white/10"
+      onClose={() => setSelectedSecretId(null)}
+      title={t(`categories.${secret.category}`)}
+    >
+      <div className="space-y-4">
+        <div className="flex items-center justify-between gap-2 text-xs text-[#B9AECB]">
+          <div className="flex items-center gap-2 min-w-0 truncate">
+            <span
+              className="inline-flex h-5 w-5 shrink-0 items-center justify-center rounded-full text-[11px] font-bold text-[#0B0614]"
+              style={{backgroundColor: meta.color}}
             >
-              <Crosshair className="h-4 w-4 text-[#19D3C5]" aria-hidden="true" />
-              <span>{t('atlas.focusMap')}</span>
-            </button>
-          )}
-
-          {totalInView > 1 && (
-            <div className="ml-auto flex items-center gap-1">
+              {meta.glyph}
+            </span>
+            <span className="truncate">
+              {t(`regions.${secret.region}`)} · {t(`confidence.${secret.confidence}`)}
+            </span>
+          </div>
+          {filteredSecrets.length > 0 && currentIndex >= 0 && (
+            <div className="flex items-center gap-1 shrink-0 font-mono-code">
               <button
                 type="button"
-                onClick={() => onStep(-1)}
-                aria-label={t('atlas.prevPin')}
-                className="touch-target flex items-center justify-center rounded-xl border border-white/10 bg-white/5 text-[#F7F3FF] hover:bg-white/10"
+                onClick={() => stepSecret(-1)}
+                aria-label={t('atlas.prev')}
+                className="flex h-9 w-9 items-center justify-center rounded-lg border border-white/10 bg-white/5 hover:bg-white/10 text-white"
               >
                 <ChevronLeft className="h-4 w-4" />
               </button>
-              <span className="px-2 text-xs font-mono-code text-[#C4B5DF]">
-                {currentIndex + 1} / {totalInView}
+              <span className="px-1.5 text-xs">
+                {currentIndex + 1} / {filteredSecrets.length}
               </span>
               <button
                 type="button"
-                onClick={() => onStep(1)}
-                aria-label={t('atlas.nextPin')}
-                className="touch-target flex items-center justify-center rounded-xl border border-white/10 bg-white/5 text-[#F7F3FF] hover:bg-white/10"
+                onClick={() => stepSecret(1)}
+                aria-label={t('atlas.next')}
+                className="flex h-9 w-9 items-center justify-center rounded-lg border border-white/10 bg-white/5 hover:bg-white/10 text-white"
               >
                 <ChevronRight className="h-4 w-4" />
               </button>
             </div>
           )}
         </div>
-      }
-    >
-      <div className="space-y-4">
-        {/* GTABase-inspired tactile FOUND toggle */}
-        <button
-          type="button"
-          onClick={() => onToggleFound(secret.id, !found)}
-          aria-pressed={found}
-          className={`touch-target w-full flex items-center justify-between rounded-xl px-4 py-3 border transition-colors ${
-            found
-              ? 'border-[#19D3C5]/60 bg-[#19D3C5]/15 text-[#19D3C5]'
-              : 'border-white/15 bg-white/5 text-[#F7F3FF] hover:bg-white/8'
-          }`}
-        >
-          <span className="text-sm font-semibold tracking-wide">{t('common.found')}</span>
-          <span
-            className={`h-6 w-6 rounded-md flex items-center justify-center border ${
-              found
-                ? 'border-[#19D3C5] bg-[#19D3C5] text-[#0B0614]'
-                : 'border-white/30 bg-transparent'
-            }`}
-          >
-            {found && <Check className="h-4 w-4" strokeWidth={3} />}
-          </span>
-        </button>
 
         <SpoilerMask itemId={secret.id} spoilerLevel={secret.spoilerLevel}>
           <div className="space-y-3">
-            <p className="text-sm leading-relaxed text-[#E7DFF7]">{summary}</p>
+            <h3 className="font-display text-2xl font-extrabold leading-tight text-[#F7F3FF]">
+              {secret.title[language]}
+            </h3>
+            <p className="text-sm leading-relaxed text-[#E2D9F3]">
+              {secret.summary[language]}
+            </p>
 
-            <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5 pt-1 text-xs">
-              <div className="rounded-xl bg-[#0B0614]/70 border border-white/10 p-3">
-                <div className="text-[#9382B3] flex items-center gap-1.5">
-                  <Clock className="h-3.5 w-3.5 text-[#FFD166]" aria-hidden="true" />
-                  <span>{t('atlas.timeWindowLabel')}</span>
+            <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5 text-xs">
+              <div className="rounded-xl border border-white/10 bg-white/5 p-3">
+                <div className="flex items-center gap-1.5 text-[#B9AECB] font-semibold">
+                  <Clock className="h-3.5 w-3.5 text-[#FFD166]" />
+                  {t('atlas.timeWindow')}
                 </div>
-                <div className="mt-1 font-medium text-[#F7F3FF]">{timeText}</div>
+                <div className="mt-1 text-[#F7F3FF]">
+                  {secret.timeWindow ? secret.timeWindow[language] : t('common.unknown')}
+                </div>
               </div>
 
-              <div className="rounded-xl bg-[#0B0614]/70 border border-white/10 p-3">
-                <div className="text-[#9382B3] flex items-center gap-1.5">
-                  <MapPin className="h-3.5 w-3.5 text-[#FF2E88]" aria-hidden="true" />
-                  <span>{t('atlas.rewardLabel')}</span>
+              <div className="rounded-xl border border-white/10 bg-white/5 p-3">
+                <div className="flex items-center gap-1.5 text-[#B9AECB] font-semibold">
+                  <MapPin className="h-3.5 w-3.5 text-[#19D3C5]" />
+                  {t('atlas.coordinates')}
                 </div>
-                <div className="mt-1 font-medium text-[#F7F3FF]">{reward}</div>
+                <div className="mt-1 font-mono-code text-[#F7F3FF]">
+                  {secret.coords
+                    ? `${Math.round(secret.coords.x)}, ${Math.round(secret.coords.y)} · ${
+                        secret.coords.approximate ? t('atlas.approximate') : t('atlas.exact')
+                      }`
+                    : t('common.unknown')}
+                </div>
               </div>
             </div>
+
+            {secret.reward && (
+              <div className="rounded-xl border border-[#19D3C5]/30 bg-[#19D3C5]/10 p-3 text-xs">
+                <span className="font-semibold text-[#19D3C5]">{t('atlas.reward')}: </span>
+                <span className="text-[#F7F3FF]">{secret.reward[language]}</span>
+              </div>
+            )}
+
+            {secret.conflicts && secret.conflicts.length > 0 && (
+              <div className="rounded-xl border border-[#FFD166]/40 bg-[#FFD166]/10 p-3 space-y-1.5 text-xs">
+                <div className="flex items-center gap-1.5 font-semibold text-[#FFD166]">
+                  <AlertTriangle className="h-4 w-4" />
+                  {t('common.conflict')}
+                </div>
+                {secret.conflicts.map((c, idx) => (
+                  <div key={idx} className="text-[#F7F3FF] space-y-0.5">
+                    <div>
+                      <span className="text-[#FFD166]">{c.sourceA}:</span> {c.claimA}
+                    </div>
+                    <div>
+                      <span className="text-[#FFD166]">{c.sourceB}:</span> {c.claimB}
+                    </div>
+                  </div>
+                ))}
+              </div>
+            )}
           </div>
         </SpoilerMask>
 
-        {secret.coords ? (
-          <div className="text-xs text-[#C4B5DF] flex flex-wrap items-center gap-2 pt-1">
-            <span className="font-mono-code">
-              XY: {Math.round(secret.coords.x)}, {Math.round(secret.coords.y)}
-            </span>
-            {secret.coords.approximate && (
-              <>
-                <span aria-hidden="true">·</span>
-                <span className="text-[#FFD166]">{t('common.approximate')}</span>
-              </>
-            )}
-          </div>
-        ) : (
-          <div className="text-xs text-[#9382B3]">
-            {t('atlas.coordsLabel')}: {t('common.unknown')}
-          </div>
-        )}
-
-        {secret.conflicts && secret.conflicts.length > 0 && (
-          <div className="rounded-xl border border-[#FFD166]/30 bg-[#FFD166]/10 p-3 space-y-1.5">
-            <div className="flex items-center gap-1.5 text-xs font-semibold text-[#FFD166]">
-              <AlertTriangle className="h-4 w-4 shrink-0" aria-hidden="true" />
-              <span>{t('atlas.sourceConflict')}</span>
-            </div>
-            {secret.conflicts.map((c, idx) => (
-              <p key={idx} className="text-xs text-[#E7DFF7]">
-                {c.sourceA}: &ldquo;{c.claimA}&rdquo; vs {c.sourceB}: &ldquo;{c.claimB}&rdquo;
-              </p>
-            ))}
-          </div>
-        )}
-
-        <div className="space-y-2 pt-1">
-          <label
-            htmlFor={`note-${secret.id}`}
-            className="block text-xs font-semibold text-[#9382B3]"
+        <div className="flex gap-2.5 pt-1">
+          <button
+            type="button"
+            onClick={() => onToggleFound(secret.id)}
+            className={`flex-1 min-h-[48px] inline-flex items-center justify-center gap-2 rounded-xl font-semibold text-sm transition ${
+              isFound
+                ? 'bg-[#19D3C5] text-[#0B0614]'
+                : 'border border-white/15 bg-white/5 text-[#F7F3FF] hover:bg-white/10'
+            }`}
           >
+            <CheckCircle2 className="h-4 w-4" />
+            {isFound ? t('common.found') : t('common.markFound')}
+          </button>
+
+          <button
+            type="button"
+            onClick={() => onToggleFavorite(secret.id)}
+            aria-label={t('common.favorite')}
+            className={`min-h-[48px] min-w-[48px] inline-flex items-center justify-center rounded-xl border transition ${
+              isFav
+                ? 'border-[#FFD166] bg-[#FFD166]/20 text-[#FFD166]'
+                : 'border-white/15 bg-white/5 text-[#B9AECB] hover:text-white'
+            }`}
+          >
+            <Star className={`h-5 w-5 ${isFav ? 'fill-current' : ''}`} />
+          </button>
+        </div>
+
+        <div className="space-y-1.5">
+          <label className="block text-xs font-semibold text-[#B9AECB]">
             {t('atlas.personalNote')}
           </label>
           <div className="flex gap-2">
             <input
-              id={`note-${secret.id}`}
               type="text"
               value={noteDraft}
-              onChange={(e) => setNoteDraft(e.target.value)}
-              placeholder={t('atlas.personalNotePlaceholder')}
-              className="flex-1 min-h-[44px] rounded-xl border border-white/15 bg-[#0B0614] px-3 text-sm text-[#F7F3FF] placeholder:text-[#9382B3]"
+              onChange={(e) =>
+                setNoteDrafts((prev) => ({...prev, [secret.id]: e.target.value}))
+              }
+              placeholder={t('atlas.notePlaceholder')}
+              className="flex-1 min-h-[44px] rounded-xl border border-white/10 bg-black/30 px-3 text-sm text-[#F7F3FF] placeholder:text-[#84779C] focus:border-[#FF2E88] focus:outline-none"
             />
             <button
               type="button"
               onClick={() => onSaveNote(secret.id, noteDraft)}
-              className="touch-target rounded-xl border border-white/15 bg-white/10 px-4 text-xs font-semibold text-white hover:bg-white/15"
+              className="min-h-[44px] rounded-xl border border-white/15 bg-white/10 px-4 text-xs font-semibold text-white hover:bg-white/20"
             >
               {t('common.save')}
             </button>
           </div>
         </div>
 
-        <div className="border-t border-white/10 pt-3 space-y-1.5">
-          <div className="flex items-center justify-between text-xs text-[#9382B3]">
-            <span>{t('common.sources')}</span>
-            <span>
-              {t('common.lastVerified')}: {secret.lastVerified}
-            </span>
+        {/* Nearby unfound radar */}
+        {nearbySecrets.length > 0 && (
+          <div className="space-y-2 border-t border-white/10 pt-3">
+            <div className="flex items-center gap-1.5 text-xs font-semibold text-[#B9AECB]">
+              <Compass className="h-3.5 w-3.5 text-[#FF8A3D]" />
+              {t('atlas.nearby')}
+            </div>
+            <div className="space-y-1.5">
+              {nearbySecrets.map(({secret: other, distMeters}) => {
+                const otherMeta = CATEGORY_META[other.category];
+                const masked = isSpoilerMasked(
+                  other.spoilerLevel,
+                  spoilerGuardEnabled,
+                  revealedIds,
+                  other.id,
+                );
+                const distLabel =
+                  distMeters >= 1000
+                    ? `${(distMeters / 1000).toFixed(1)} km`
+                    : `${distMeters} m`;
+                return (
+                  <button
+                    key={other.id}
+                    type="button"
+                    onClick={() => setSelectedSecretId(other.id)}
+                    className="flex min-h-[42px] w-full items-center justify-between gap-2 rounded-xl border border-white/10 bg-white/5 px-3 text-left text-xs hover:bg-white/10 transition"
+                  >
+                    <span className="flex items-center gap-2 min-w-0 truncate">
+                      <span
+                        className="inline-flex h-4 w-4 shrink-0 items-center justify-center rounded-full text-[9px] font-bold text-[#0B0614]"
+                        style={{backgroundColor: otherMeta.color}}
+                      >
+                        {otherMeta.glyph}
+                      </span>
+                      <span className="truncate text-[#F7F3FF]">
+                        {masked ? t('common.spoilerProtected') : other.title[language]}
+                      </span>
+                    </span>
+                    <span className="font-mono-code text-[11px] text-[#19D3C5] shrink-0">
+                      {distLabel}
+                    </span>
+                  </button>
+                );
+              })}
+            </div>
           </div>
-          <ul className="space-y-1">
-            {secret.sources.map((src, i) => (
-              <li
-                key={i}
-                className="flex items-center justify-between gap-2 text-xs text-[#C4B5DF]"
-              >
-                <span className="inline-flex items-center gap-1 truncate">
-                  <ExternalLink className="h-3 w-3 shrink-0 text-[#9382B3]" aria-hidden="true" />
-                  <span className="truncate">
-                    {src.name} ({src.url.replace(/^https?:\/\//, '').split('/')[0]})
-                  </span>
-                </span>
-                <span className="font-mono-code text-[11px] text-[#9382B3] shrink-0">
-                  {src.retrievedAt}
-                </span>
-              </li>
-            ))}
-          </ul>
+        )}
+
+        <div className="border-t border-white/10 pt-3 text-[11px] text-[#84779C]">
+          <span>{t('common.sources')}: </span>
+          {secret.sources.map((s) => s.name).join(' · ')} · {secret.lastVerified}
         </div>
       </div>
     </BottomSheet>

@@ -1,81 +1,76 @@
+import type {ReactNode} from 'react';
+import {AnimatePresence, motion, useReducedMotion, type PanInfo} from 'motion/react';
 import {X} from 'lucide-react';
-import {useEffect, type ReactNode} from 'react';
 import {useTranslation} from 'react-i18next';
 
 interface BottomSheetProps {
   open: boolean;
   onClose: () => void;
-  title: string;
-  subtitle?: string;
+  title?: string;
   children: ReactNode;
-  footer?: ReactNode;
 }
 
-export function BottomSheet({
-  open,
-  onClose,
-  title,
-  subtitle,
-  children,
-  footer,
-}: BottomSheetProps) {
+export function BottomSheet({open, onClose, title, children}: BottomSheetProps) {
   const {t} = useTranslation();
+  const prefersReducedMotion = useReducedMotion();
 
-  useEffect(() => {
-    if (!open) return;
-    const onKeyDown = (e: KeyboardEvent) => {
-      if (e.key === 'Escape') onClose();
-    };
-    window.addEventListener('keydown', onKeyDown);
-    return () => window.removeEventListener('keydown', onKeyDown);
-  }, [open, onClose]);
-
-  if (!open) return null;
+  const handleDragEnd = (_: MouseEvent | TouchEvent | PointerEvent, info: PanInfo) => {
+    if (info.offset.y > 90 || info.velocity.y > 500) {
+      onClose();
+    }
+  };
 
   return (
-    <div
-      className="fixed inset-0 z-50 flex items-end sm:items-center justify-center bg-black/65 backdrop-blur-sm"
-      role="dialog"
-      aria-modal="true"
-      aria-labelledby="bottom-sheet-title"
-      onClick={(e) => {
-        if (e.target === e.currentTarget) onClose();
-      }}
-    >
-      <div className="w-full sm:max-w-lg max-h-[85vh] flex flex-col rounded-t-3xl sm:rounded-3xl bg-[#140B24] border border-white/15 shadow-2xl overflow-hidden">
-        <div className="pt-2.5 pb-1 flex justify-center sm:hidden" aria-hidden="true">
-          <div className="h-1.5 w-10 rounded-full bg-white/20" />
-        </div>
-        <div className="flex items-start justify-between gap-3 px-5 pt-3 pb-3 border-b border-white/10">
-          <div className="min-w-0">
-            <h2
-              id="bottom-sheet-title"
-              className="font-display text-2xl font-bold tracking-wide text-[#F7F3FF] truncate"
-            >
-              {title}
-            </h2>
-            {subtitle && (
-              <p className="mt-0.5 text-xs text-[#C4B5DF] truncate">{subtitle}</p>
-            )}
-          </div>
-          <button
-            type="button"
-            onClick={onClose}
-            aria-label={t('app.close')}
-            className="touch-target flex items-center justify-center rounded-xl text-[#C4B5DF] hover:bg-white/10 hover:text-white shrink-0"
+    <AnimatePresence>
+      {open && (
+        <motion.div
+          key="bottom-sheet-backdrop"
+          initial={{opacity: prefersReducedMotion ? 1 : 0}}
+          animate={{opacity: 1}}
+          exit={{opacity: prefersReducedMotion ? 1 : 0}}
+          transition={{duration: prefersReducedMotion ? 0 : 0.18}}
+          className="fixed inset-0 z-[1100] flex items-end justify-center bg-black/60 backdrop-blur-[2px]"
+          onClick={onClose}
+          role="dialog"
+          aria-modal="true"
+        >
+          <motion.div
+            key="bottom-sheet-panel"
+            initial={prefersReducedMotion ? false : {y: '100%'}}
+            animate={{y: 0}}
+            exit={prefersReducedMotion ? undefined : {y: '100%'}}
+            transition={{type: 'spring', stiffness: 360, damping: 34}}
+            drag={prefersReducedMotion ? false : 'y'}
+            dragConstraints={{top: 0, bottom: 0}}
+            dragElastic={{top: 0, bottom: 0.35}}
+            onDragEnd={handleDragEnd}
+            className="w-full max-w-2xl max-h-[84vh] flex flex-col rounded-t-3xl border-t border-x border-white/15 bg-[#140B24] shadow-2xl shadow-black safe-bottom"
+            onClick={(e) => e.stopPropagation()}
           >
-            <X className="h-5 w-5" />
-          </button>
-        </div>
-
-        <div className="flex-1 overflow-y-auto px-5 py-4">{children}</div>
-
-        {footer && (
-          <div className="px-5 py-3 pb-safe border-t border-white/10 bg-[#0B0614]/80">
-            {footer}
-          </div>
-        )}
-      </div>
-    </div>
+            <div className="flex flex-col items-center pt-2">
+              <span className="h-1 w-10 rounded-full bg-white/25" />
+            </div>
+            <div className="flex items-center justify-between px-5 pt-2 pb-2 border-b border-white/10 shrink-0">
+              {title ? (
+                <h2 className="font-display text-xl font-bold tracking-wide text-[#F7F3FF] truncate">
+                  {title}
+                </h2>
+              ) : (
+                <span />
+              )}
+              <button
+                type="button"
+                onClick={onClose}
+                aria-label={t('common.close')}
+                className="flex h-11 w-11 items-center justify-center rounded-full text-[#B9AECB] hover:bg-white/10 hover:text-white transition"
+              >
+                <X className="h-5 w-5" />
+              </button>
+            </div>
+            <div className="overflow-y-auto px-5 py-4 flex-1">{children}</div>
+          </motion.div>
+        </motion.div>
+      )}
+    </AnimatePresence>
   );
 }
