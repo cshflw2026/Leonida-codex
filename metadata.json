@@ -1,0 +1,6 @@
+{
+  "name": "GTA VI Codex",
+  "description": "Offline-first Grand Theft Auto VI companion PWA for Leonida map exploration, secrets, cheat codes, mysteries, trophies, and session planning.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

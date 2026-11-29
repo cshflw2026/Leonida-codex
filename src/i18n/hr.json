@@ -1,0 +1,92 @@
+{
+  "app": {
+    "name": "GTA VI Codex",
+    "subtitle": "Izvanmrežni suputnik za Leonidu",
+    "offlineReady": "Izvanmrežni način aktivan — svi podaci su lokalno pohranjeni",
+    "installApp": "Instaliraj",
+    "installIosTitle": "Instalacija na iPhone / iPad",
+    "installIosStep1": "1. Dodirni gumb Dijeli (Share) na dnu Safarija.",
+    "installIosStep2": "2. Odaberi Dodaj na početni zaslon (Add to Home Screen).",
+    "close": "Zatvori"
+  },
+  "nav": {
+    "atlas": "Karta",
+    "cheats": "Šifre",
+    "mysteries": "Misteriji",
+    "more": "Planer"
+  },
+  "top": {
+    "spoilerOn": "Spoiler Guard: UKLJ",
+    "spoilerOff": "Spoiler Guard: ISKLJ",
+    "langToggle": "HR"
+  },
+  "common": {
+    "unknown": "Nepoznato",
+    "found": "Pronađeno",
+    "revealSpoiler": "Otkrij spojler",
+    "spoilerWarning": "Sadržaj skriven radi zaštite od spojlera (Razina {{level}})",
+    "confidence": {
+      "high": "Visoka pouzdanost",
+      "medium": "Srednja pouzdanost",
+      "low": "Niska pouzdanost",
+      "unverified": "Neprovjereno"
+    },
+    "status": {
+      "confirmed": "Potvrđeno",
+      "reported": "Prijavljeno",
+      "unsolved": "Neriješeno"
+    },
+    "sources": "Izvori",
+    "lastVerified": "Zadnja provjera",
+    "approximate": "Približna lokacija",
+    "loading": "Učitavanje baze podataka...",
+    "save": "Spremi",
+    "cancel": "Odustani",
+    "reset": "Resetiraj",
+    "exportJson": "Izvezi JSON sigurnosnu kopiju",
+    "importJson": "Uvezi JSON sigurnosnu kopiju"
+  },
+  "atlas": {
+    "filtersBtn": "FILTERI",
+    "filtersTitle": "Filteri karte i atlasa",
+    "matchingCount": "{{count}} lokacija odgovara filterima",
+    "applyFilters": "Prikaži ({{count}})",
+    "searchPlaceholder": "Pretraži tajne, regije, lokacije...",
+    "mapMode": "Karta",
+    "listMode": "Popis",
+    "foundProgress": "pronađeno",
+    "visiblePins": "prikazanih oznaka",
+    "nightOnly": "Samo noću",
+    "hideFound": "Sakrij pronađene",
+    "categories": "KATEGORIJE",
+    "regions": "REGIJE LEONIDE",
+    "statusLabel": "STATUS",
+    "timeWindowLabel": "Vremenski prozor",
+    "rewardLabel": "Nagrada",
+    "coordsLabel": "Koordinate",
+    "sourceConflict": "Sukob u izvorima zajednice",
+    "personalNote": "Osobna bilješka",
+    "personalNotePlaceholder": "Dodaj bilješku za ovu lokaciju...",
+    "favorite": "Spremi u favorite",
+    "focusMap": "Prikaži na karti",
+    "prevPin": "Prethodna oznaka",
+    "nextPin": "Sljedeća oznaka",
+    "emptyResults": "Nijedna lokacija ne odgovara odabranim filterima.",
+    "maskedTitle": "Skriveni spojler (dodirni za pregled)",
+    "loadMore": "Učitaj više (još {{remaining}})",
+    "mapAria": "Interaktivna karta Leonide",
+    "zoomIn": "Približi kartu",
+    "zoomOut": "Udalji kartu",
+    "fullscreen": "Cijeli zaslon",
+    "exitFullscreen": "Izađi iz cijelog zaslona",
+    "resetView": "Centriraj na Leonidu"
+  },
+  "phases": {
+    "cheatsPlaceholderTitle": "Trezor šifri i brojači",
+    "cheatsPlaceholderDesc": "D-pad sekvence za 61 šifru i brojači izazova stižu u Fazi 3.",
+    "mysteriesPlaceholderTitle": "Ploča misterija",
+    "mysteriesPlaceholderDesc": "Lokalne teorije, bilješke i fotografije dokaza za neriješene slučajeve stižu u Fazi 3.",
+    "morePlaceholderTitle": "Večernji planer, trofeji i kviz",
+    "morePlaceholderDesc": "Planer sesije, mapa trofeja, dnevna tajna i izvanmrežni kviz stižu u Fazama 3 i 4."
+  }
+}

@@ -1,0 +1,92 @@
+{
+  "app": {
+    "name": "GTA VI Codex",
+    "subtitle": "Offline companion for Leonida",
+    "offlineReady": "Offline mode active — all data is stored locally",
+    "installApp": "Install",
+    "installIosTitle": "Install on iPhone / iPad",
+    "installIosStep1": "1. Tap the Share button in Safari toolbar.",
+    "installIosStep2": "2. Scroll down and tap Add to Home Screen.",
+    "close": "Close"
+  },
+  "nav": {
+    "atlas": "Map",
+    "cheats": "Cheats",
+    "mysteries": "Mysteries",
+    "more": "Planner"
+  },
+  "top": {
+    "spoilerOn": "Spoiler Guard: ON",
+    "spoilerOff": "Spoiler Guard: OFF",
+    "langToggle": "EN"
+  },
+  "common": {
+    "unknown": "Unknown",
+    "found": "Found",
+    "revealSpoiler": "Reveal spoiler",
+    "spoilerWarning": "Content hidden by Spoiler Guard (Level {{level}})",
+    "confidence": {
+      "high": "High confidence",
+      "medium": "Medium confidence",
+      "low": "Low confidence",
+      "unverified": "Unverified"
+    },
+    "status": {
+      "confirmed": "Confirmed",
+      "reported": "Reported",
+      "unsolved": "Unsolved"
+    },
+    "sources": "Sources",
+    "lastVerified": "Last verified",
+    "approximate": "Approximate location",
+    "loading": "Loading local database...",
+    "save": "Save",
+    "cancel": "Cancel",
+    "reset": "Reset",
+    "exportJson": "Export JSON Backup",
+    "importJson": "Import JSON Backup"
+  },
+  "atlas": {
+    "filtersBtn": "FILTERS",
+    "filtersTitle": "Map & Atlas Filters",
+    "matchingCount": "{{count}} locations match filters",
+    "applyFilters": "Show ({{count}})",
+    "searchPlaceholder": "Search secrets, regions, POIs...",
+    "mapMode": "Map",
+    "listMode": "List",
+    "foundProgress": "found",
+    "visiblePins": "visible pins",
+    "nightOnly": "Night only",
+    "hideFound": "Hide found",
+    "categories": "CATEGORIES",
+    "regions": "LEONIDA REGIONS",
+    "statusLabel": "STATUS",
+    "timeWindowLabel": "Time window",
+    "rewardLabel": "Reward",
+    "coordsLabel": "Coordinates",
+    "sourceConflict": "Community source conflict",
+    "personalNote": "Personal note",
+    "personalNotePlaceholder": "Add a note for this location...",
+    "favorite": "Save to favorites",
+    "focusMap": "Show on map",
+    "prevPin": "Previous pin",
+    "nextPin": "Next pin",
+    "emptyResults": "No locations match your active filters.",
+    "maskedTitle": "Hidden spoiler (tap to view)",
+    "loadMore": "Load more ({{remaining}} remaining)",
+    "mapAria": "Interactive Leonida Map",
+    "zoomIn": "Zoom in",
+    "zoomOut": "Zoom out",
+    "fullscreen": "Fullscreen map",
+    "exitFullscreen": "Exit fullscreen",
+    "resetView": "Center on Leonida"
+  },
+  "phases": {
+    "cheatsPlaceholderTitle": "Cheat Vault & Counters",
+    "cheatsPlaceholderDesc": "D-pad glyph sequences for 61 cheats and live counters arrive in Phase 3.",
+    "mysteriesPlaceholderTitle": "Mystery Board",
+    "mysteriesPlaceholderDesc": "Local theories, evidence notes, and offline photos arrive in Phase 3.",
+    "morePlaceholderTitle": "Tonight Planner, Trophies & Quiz",
+    "morePlaceholderDesc": "Session planner, trophy roadmap, daily secret, and offline quiz arrive in Phases 3–4."
+  }
+}
